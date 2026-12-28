@@ -13,7 +13,7 @@
 \renewcommand{\topfraction}{0.9}
 \renewcommand{\textfraction}{0.08}
 \hypersetup{
-  pdftitle={The k-Plane Visibility Conjecture Holds for Compact Sets of Packing Dimension at Most n-k+2},
+  pdftitle={The n-k+1 Dimension Bound for Singleton k-Plane Sections Holds for Every Compact Set of Packing Dimension at Most n-k+2},
   pdfauthor={Dave Goel}
 }
 
@@ -34,7 +34,7 @@
 \newcommand{\dimP}{\dim_{\mathrm{P}}}
 \newcommand{\dd}{\,d}
 
-\title[The $k$-plane visibility conjecture]{The $k$-Plane Visibility Conjecture Holds for Compact Sets of Packing Dimension at Most $n-k+2$}
+\title[Singleton $k$-plane sections]{The $n-k+1$ Dimension Bound for Singleton $k$-Plane Sections Holds for Every Compact Set of Packing Dimension at Most $n-k+2$}
 \author{Dave Goel}
 \subjclass[2020]{Primary 28A78; Secondary 28A80, 42B10}
 \keywords{Hausdorff dimension, packing dimension, singleton sections, affine planes, visibility, projections, Frostman measures}
@@ -50,11 +50,12 @@
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-For a compact set $K\subset\mathbb{R}^n$ and a $k$-dimensional linear subspace $V$, let $S_V(K)$ be the set of points $x\in K$ for which the affine plane $x+V$ meets $K$ only at $x$. The $k$-plane visibility conjecture says that, for $2\le k<n$, the Hausdorff dimension of $S_V(K)$ is at most $n-k+1$ for almost every $V$. We prove it for every compact set $K$ of packing dimension at most $n-k+2$. More precisely, for all $1\le k<n$ and every compact $K$ we prove that $\dim_{\mathrm{H}} S_V(K)\le (n-k+\dim_{\mathrm{P}} K)/2$ for almost every $V$, where $\dim_{\mathrm{P}}$ is the packing dimension. For arbitrary compact sets this contains the earlier general bound $n-k/2$. For every $3\le k<n$ we improve that bound by a positive amount that depends only on $n$ and $k$. For three-planes in $\mathbb{R}^5$, where the conjectured bound is $3$ and the bound $n-k/2$ is $3.5$, we obtain $3.492$ for every compact set. For compact sets of larger packing dimension, the conjecture remains open in general.\footnotemark[2]
+For a compact set $K\subset\mathbb{R}^n$ and a $k$-dimensional linear subspace $V$, let $S_V(K)$ be the set of points $x\in K$ for which the affine plane $x+V$ meets $K$ only at $x$. Yuming He, in private correspondence, recently conjectured that, for $2\le k<n$, the Hausdorff dimension of $S_V(K)$ is at most $n-k+1$ for almost every $V$. We prove this conjecture for every compact set $K$ of packing dimension at most $n-k+2$. More precisely, for all $1\le k<n$ and every compact $K$ we prove that $\dim_{\mathrm{H}} S_V(K)\le (n-k+\dim_{\mathrm{P}} K)/2$ for almost every $V$, where $\dim_{\mathrm{P}}$ is the packing dimension. For arbitrary compact sets this contains the earlier general bound $n-k/2$. For every $3\le k<n$ we improve that bound by a positive amount that depends only on $n$ and $k$. For three-planes in $\mathbb{R}^5$, where the conjectured bound is $3$ and the bound $n-k/2$ is $3.5$, we obtain $3.492$ for every compact set. For compact sets of larger packing dimension, the conjecture remains open in general.\footnotemark[2]
 \end{abstract}
 \footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/WHRFG.JNCXG}{mathpreprints.org/WHRFG.JNCXG} and \href{https://github.com/david44hello/paper_singleton_sections_affine_planes/tree/main/timestamps}{timestamp proofs}):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
 \item \textbf{2026-12-28, 07:45 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25705665}{doi:10.5281/zenodo.25705665} (latest \href{https://doi.org/10.5281/zenodo.25705664}{25705664}) \textperiodcentered{} \href{https://github.com/david44hello/paper_singleton_sections_affine_planes/tree/v1}{GitHub v1}
+\item \textbf{2026-12-28, 13:05 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25714198}{doi:10.5281/zenodo.25714198} \textperiodcentered{} \href{https://github.com/david44hello/paper_singleton_sections_affine_planes/tree/v2}{GitHub v2}
 \end{itemize}}
 \footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_singleton_sections_affine_planes/tree/main/lean}}
 \setcounter{footnote}{2}
@@ -67,7 +68,7 @@ Let $K\subset\R^n$ be a compact set and let $V$ be a $k$-dimensional linear subs
 \]
 consists of the points $x$ of $K$ for which the affine $k$-plane $x+V$ meets $K$ only at $x$ (Figure~\ref{fig:front}, left). How large can $S_V(K)$ be for a typical $V$?
 
-Throughout, $G(n,k)$ is the set of all $k$-dimensional linear subspaces of $\R^n$ with its rotation-invariant probability measure, and ``almost every $V$'' refers to this measure. We write $\dimH$ for Hausdorff dimension, $\dimP$ for packing dimension, and $m=n-k$ for the codimension. Yuming He proposed the problem of bounding $\dimH S_V(K)$ for almost every $V\in G(n,k)$ and formulated the following conjecture. We call it the \emph{$k$-plane visibility conjecture}, since it is a version of the visibility problem with $k$-planes in place of half-lines.
+Throughout, $G(n,k)$ is the set of all $k$-dimensional linear subspaces of $\R^n$ with its rotation-invariant probability measure, and ``almost every $V$'' refers to this measure. We write $\dimH$ for Hausdorff dimension, $\dimP$ for packing dimension, and $m=n-k$ for the codimension. Yuming He proposed the problem of bounding $\dimH S_V(K)$ for almost every $V\in G(n,k)$ and formulated the following conjecture, a version of the visibility problem with $k$-planes in place of half-lines.
 
 \begin{conjecture}[Yuming He]\label{conj:he}
 For every integer pair $2\le k<n$ and every compact set $K\subset\R^n$,
