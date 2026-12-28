@@ -1,0 +1,16 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "KPlane.theorem_1_2",
+    "KPlane.theorem_1_3",
+    "KPlane.theorem_1_3_five"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

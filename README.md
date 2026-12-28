@@ -14,17 +14,21 @@ For a compact set K ⊂ ℝⁿ and a k-dimensional linear subspace V, let S_V(K)
 
 - `paper/singleton_sections_affine_planes_v1.pdf`: the paper (v1, 29 pages).
 - `paper/singleton_sections_affine_planes_v1.tex`: its LaTeX source.
+- `lean/`: the Lean 4 formalization ([statements, scope, and verification instructions](lean/README.md)).
 - `SHA256SUMS`: checksums of the files.
 
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. All rights reserved.
+- Third-party Lean files listed in `NOTICE` and `lean/THIRD_PARTY.md` retain their original Apache License, Version 2.0 terms (see `lean/third_party/`).
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
+- **`v1-lean`** — [`timestamps/v1-lean/TIMESTAMP_PROOF.md`](timestamps/v1-lean/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1-lean/SHA256SUMS.txt`](timestamps/v1-lean/SHA256SUMS.txt) (137 files: lean/) | RFC 3161 (DigiCert): `2026-12-28 11:31:04 UTC` (verified) | Bitcoin (OpenTimestamps): submitted (pending block confirmation)
 - **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-28 07:45:50 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981967** (`2026-12-28 08:29:13 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.

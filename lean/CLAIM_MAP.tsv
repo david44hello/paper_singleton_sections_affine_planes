@@ -1,0 +1,27 @@
+paper_claim	paper_lines	lean_declaration	scope_class	scope_notes	comparator
+Theorem 1.2	140-146	KPlane.theorem_1_2	PROVED	As printed, for all integers 1 <= k < n and every compact set.	yes
+Theorem 1.3, first part	152-158	KPlane.theorem_1_3	PROVED	As printed. The number epsilon is chosen before the compact set.	yes
+Theorem 1.3, second part (n = 5, k = 3)	157	KPlane.theorem_1_3_five	PROVED	As printed, with 5 - 3/2 - 1/125 = 3.492.	yes
+Abstract and Section 1.1, the conjecture for packing dimension at most n-k+2	148	KPlane.conjecture_of_packingDim_le	PROVED	For 1 <= k < n. The conjecture is stated for k >= 2.	no
+Section 1.1, the conjecture for k = 2	148	KPlane.conjecture_two	PROVED	For every compact set and 2 < n.	no
+Section 1.1, the general bound n - k/2	148	KPlane.general_bound	PROVED	For 1 <= k < n and every compact set.	no
+Section 1.1, the minimum of the two bounds	161-164	KPlane.combined_bound	PROVED	For 3 <= k < n.	no
+Section 1.1, the minimum for three-planes in five dimensions	165-168	KPlane.combined_bound_five	PROVED	The minimum of 3.492 and 1 + dim_P K / 2.	no
+Section 1, the invariant probability measure on G(n,k)	70	KPlane.map_rotate_grassmannian; KPlane.instIsProbabilityMeasureGrassmannian	PROVED	The measure of the statements is a probability measure and invariant under rotations.	no
+Lemma 2.1, for Gaussians at dyadic scales	197-209	KPlane.pairing_bound	PROVED	In graph coordinates, for a given correlation exponent in [0, m] of the projected test and a matrix with good source bounds. KPlane.ae_goodSource shows that almost every matrix has them.	no
+Lemma 2.1, the source bounds	214-221	KPlane.ae_goodSource	PROVED	For almost every matrix, before any test is chosen.	no
+Section 3, measurable choice of tests	248-250	KPlane.selection	PROVED	Frostman measures on compact subsets of the singleton sections.	no
+Section 3, sets with bounded box counts	246-288	KPlane.box_theorem	PROVED	In graph coordinates.	no
+Section 4, reduction to excluded exponents	293-312	KPlane.strict_box	PROVED	A compactness argument in graph coordinates.	no
+Section 4, the lower end when 2m < k	306-311	KPlane.excl_low_easy	PROVED	Includes the case m = 1 of the paper.	no
+Lemma 5.2, the estimate used for L = 0	348-358	KPlane.low_annulus	PROVED	For finitely many pieces and projected tests, with finite differences of Gaussian pairings over dyadic scales in place of the Fourier annuli. The absolute value stands outside the integral over the test.	no
+Theorem 5.1, the consequence used in Section 4	329-340	KPlane.excl_low_hard	PROVED	Excludes the exponent m + k/2 for 3 <= k <= 2m. The estimate for all Schwartz functions is not in Lean.	no
+Theorem 6.1	494-499	KPlane.excl_mid	PROVED	As an exclusion of the exponent.	no
+Theorem 7.1, the bound used in Section 8	616-626	KPlane.high_projection	PROVED	Only for tests on singleton sections, with average exponent n - delta and test exponent between m + k/2 - delta and n - delta, 0 < delta < 1/100. The result is every exponent below n - 1 - 3 delta.	no
+Theorem 8.1	710-717	KPlane.excl_high	PROVED	As an exclusion of the exponent n.	no
+Lemma 9.1	870-876	KPlane.varying_source	PROVED	In graph coordinates.	no
+Section 9.2	909-951	KPlane.five_regular	PROVED	Ball exponents 4.984 and 1.984 up to an arbitrarily small loss.	no
+Section 9.3, the three comparisons	953-1039	KPlane.first_comparison; KPlane.second_comparison; KPlane.entropy	PROVED	For 4.9 <= d <= 5 and 1.9 <= b <= 2. Inequalities between cell masses at all scales, up to any small power loss and a set of power-small mass. The second one only for B = 2, the worst case.	no
+Sections 9.4 and 9.5, the count with lines	1041-1108	KPlane.line_select; KPlane.line_count	PROVED	A linear inequality between the exponents, up to a small error, for the cells that KPlane.line_select gives at a small scale.	no
+Section 9.6, the count with planes	1110-1146	KPlane.plane_select; KPlane.plane_count	PROVED	A linear inequality between the exponents, up to a small error, for the cells that KPlane.plane_select gives at a small scale.	no
+Section 9.7	1148-1165	KPlane.five_contradiction	PROVED	The two counts exclude the ball exponents of Section 9.2.	no
