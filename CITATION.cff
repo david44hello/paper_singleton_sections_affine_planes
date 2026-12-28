@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you cite this preprint, please use the metadata below."
+title: "The k-Plane Visibility Conjecture Holds for Compact Sets of Packing Dimension at Most n-k+2"
+type: article
+authors:
+  - family-names: "Goel"
+    given-names: "Dave"
+    orcid: "https://orcid.org/0009-0008-7568-1943"
+version: "v1"
+date-released: 2026-12-28
+doi: "10.5281/zenodo.25705664"
+repository-code: "https://github.com/david44hello/paper_singleton_sections_affine_planes"

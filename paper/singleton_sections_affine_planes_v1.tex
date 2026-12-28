@@ -1,0 +1,1196 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\usepackage{tikz}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.08}
+\hypersetup{
+  pdftitle={The k-Plane Visibility Conjecture Holds for Compact Sets of Packing Dimension at Most n-k+2},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dimH}{\dim_{\mathrm{H}}}
+\newcommand{\dimP}{\dim_{\mathrm{P}}}
+\newcommand{\dd}{\,d}
+
+\title[The $k$-plane visibility conjecture]{The $k$-Plane Visibility Conjecture Holds for Compact Sets of Packing Dimension at Most $n-k+2$}
+\author{Dave Goel}
+\subjclass[2020]{Primary 28A78; Secondary 28A80, 42B10}
+\keywords{Hausdorff dimension, packing dimension, singleton sections, affine planes, visibility, projections, Frostman measures}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25705665}{December 28, 2026, 07:45 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/WHRFG.JNCXG}{mathpreprints.org/WHRFG.JNCXG}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+For a compact set $K\subset\mathbb{R}^n$ and a $k$-dimensional linear subspace $V$, let $S_V(K)$ be the set of points $x\in K$ for which the affine plane $x+V$ meets $K$ only at $x$. The $k$-plane visibility conjecture says that, for $2\le k<n$, the Hausdorff dimension of $S_V(K)$ is at most $n-k+1$ for almost every $V$. We prove it for every compact set $K$ of packing dimension at most $n-k+2$. More precisely, for all $1\le k<n$ and every compact $K$ we prove that $\dim_{\mathrm{H}} S_V(K)\le (n-k+\dim_{\mathrm{P}} K)/2$ for almost every $V$, where $\dim_{\mathrm{P}}$ is the packing dimension. For arbitrary compact sets this contains the earlier general bound $n-k/2$. For every $3\le k<n$ we improve that bound by a positive amount that depends only on $n$ and $k$. For three-planes in $\mathbb{R}^5$, where the conjectured bound is $3$ and the bound $n-k/2$ is $3.5$, we obtain $3.492$ for every compact set. For compact sets of larger packing dimension, the conjecture remains open in general.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/WHRFG.JNCXG}{mathpreprints.org/WHRFG.JNCXG} and \href{https://github.com/david44hello/paper_singleton_sections_affine_planes/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-28, 07:45 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25705665}{doi:10.5281/zenodo.25705665} (latest \href{https://doi.org/10.5281/zenodo.25705664}{25705664}) \textperiodcentered{} \href{https://github.com/david44hello/paper_singleton_sections_affine_planes/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_singleton_sections_affine_planes/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+
+Let $K\subset\R^n$ be a compact set and let $V$ be a $k$-dimensional linear subspace of $\R^n$, where $1\le k<n$. The \emph{singleton section set}
+\[
+  S_V(K)=\{x\in K:(x+V)\cap K=\{x\}\}
+\]
+consists of the points $x$ of $K$ for which the affine $k$-plane $x+V$ meets $K$ only at $x$ (Figure~\ref{fig:front}, left). How large can $S_V(K)$ be for a typical $V$?
+
+Throughout, $G(n,k)$ is the set of all $k$-dimensional linear subspaces of $\R^n$ with its rotation-invariant probability measure, and ``almost every $V$'' refers to this measure. We write $\dimH$ for Hausdorff dimension, $\dimP$ for packing dimension, and $m=n-k$ for the codimension. Yuming He proposed the problem of bounding $\dimH S_V(K)$ for almost every $V\in G(n,k)$ and formulated the following conjecture. We call it the \emph{$k$-plane visibility conjecture}, since it is a version of the visibility problem with $k$-planes in place of half-lines.
+
+\begin{conjecture}[Yuming He]\label{conj:he}
+For every integer pair $2\le k<n$ and every compact set $K\subset\R^n$,
+\[
+  \dimH S_V(K)\le n-k+1
+\]
+for almost every $V\in G(n,k)$.
+\end{conjecture}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[baseline=(current bounding box.center),x=1.2cm,y=0.88cm]
+  \draw[gray!65,line width=1.1pt] plot[domain=-1.1547:1.1547,samples=80,variable=\t] ({\t*\t*\t-\t},{\t});
+  \draw[blue!65!black,line width=2.2pt] plot[domain=1.1547:1.52,samples=30,variable=\t] ({\t*\t*\t-\t},{\t});
+  \draw[blue!65!black,line width=2.2pt] plot[domain=-1.52:-1.1547,samples=30,variable=\t] ({\t*\t*\t-\t},{\t});
+  \draw[dashed] (1.2,-1.95)--(1.2,1.95);
+  \fill (1.2,1.3697) circle (1.9pt);
+  \node[anchor=south east,font=\footnotesize] at (1.17,1.40) {$x$};
+  \node[anchor=north,font=\footnotesize] at (1.2,-1.95) {$x+V$};
+  \draw[densely dotted,gray] (0,-1.95)--(0,1.95);
+  \fill[gray!80!black] (0,1) circle (1.5pt) (0,0) circle (1.5pt) (0,-1) circle (1.5pt);
+  \node[font=\footnotesize,gray!60!black] at (-0.72,0.42) {$K$};
+  \node[font=\footnotesize,blue!65!black,anchor=north] at (-1.35,-1.55) {$S_V(K)$};
+\end{tikzpicture}
+\hspace{0.9cm}
+\begin{tikzpicture}[baseline=(current bounding box.center),x=1.95cm,y=1.72cm]
+  \fill[green!55!black!12] (2,1.8) rectangle (4,3.72);
+  \draw[->] (2,1.8)--(5.3,1.8);
+  \draw[->] (2,1.8)--(2,3.85);
+  \foreach \px in {2,3,4,5} \draw (\px,1.8)--(\px,1.76) node[below,font=\footnotesize] {$\px$};
+  \foreach \py/\lab in {2/2,3/3,3.5/{7/2}} \draw (2,\py)--(1.975,\py) node[left,font=\footnotesize] {$\lab$};
+  \draw[gray,line width=0.9pt] (2,3.5)--(5,3.5);
+  \draw[dashed,line width=0.8pt] (2,3)--(5,3);
+  \draw[blue!65!black,line width=1.7pt] (2,2)--(4.984,3.492)--(5,3.492);
+  \fill[blue!65!black] (4,3) circle (1.8pt);
+  \node[font=\footnotesize,gray!50!black,anchor=south] at (3.05,3.5) {general bound $n-k/2$};
+  \node[font=\footnotesize,anchor=south] at (2.72,3.0) {conjecture};
+  \node[font=\footnotesize,blue!65!black,anchor=north west] at (3.12,2.52) {this paper};
+  \node[font=\footnotesize,blue!65!black,anchor=north] at (5.02,3.40) {$3.492$};
+  \node[font=\footnotesize,green!35!black,align=center] at (3.05,1.95) {conjecture proved};
+  \node[font=\footnotesize,anchor=north] at (3.6,1.6) {packing dimension of $K$};
+  \node[font=\footnotesize,rotate=90,anchor=south] at (1.70,2.8) {upper bound for $\dimH S_V(K)$};
+\end{tikzpicture}
+\caption{\emph{Left:} a compact curve $K$ in the plane ($n=2$, $k=1$) and the vertical direction $V$. The dashed line meets $K$ only at $x$, so $x\in S_V(K)$; the dotted line meets $K$ three times. The set $S_V(K)$ is drawn thick, without the inner ends of the two arcs, where the vertical line also touches the opposite bend. \emph{Right:} upper bounds for $\dimH S_V(K)$ for three-planes in $\R^5$, for almost every $V$, as functions of $\dimP K$. The bound of this paper is $\min\{3.492,\,1+\tfrac12\dimP K\}$. It is at most the conjectured value $3$ when $\dimP K\le 4$.}\label{fig:front}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Proved and conjectured upper bounds for $\dimH S_V(K)$ for almost every $V\in G(n,k)$. The conjecture and the bounds in the second column are due to Yuming He (private correspondence). The numbers $\varepsilon_{n,k}>0$ depend only on $n$ and $k$.}\label{tab:summary}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Case & Yuming He & Conjecture & This paper \\
+\midrule
+$k=2<n$ & $n-1$ & $n-1$ & $(n-2+\dimP K)/2$ \\
+$k=n-1\ge 3$ & $2$ & $2$ & $\min\{(n+1)/2-\varepsilon_{n,n-1},\,(1+\dimP K)/2\}$ \\
+$3\le k\le n-2$ & $n-k/2$ & $n-k+1$ & $\min\{n-k/2-\varepsilon_{n,k},\,(n-k+\dimP K)/2\}$ \\
+$n=5$, $k=3$ & $7/2$ & $3$ & $\min\{3.492,\,1+\tfrac{1}{2}\dimP K\}$ \\
+$\dimP K\le n-k+2$, $k\ge 2$ & as above & $n-k+1$ & $n-k+1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In private correspondence, Yuming He reports the following results from an unpublished manuscript: Conjecture~\ref{conj:he} holds for $k=2$ and for $k=n-1$; the general upper bound $\dimH S_V(K)\le n-k/2$ holds for almost every $V\in G(n,k)$; and examples show that the conjectured bound $n-k+1$ would be sharp in every dimension. The first case that these results leave open is $n=5$, $k=3$, where the conjectured bound is $3$ and the general bound is $7/2$.
+
+\subsection{Main results}
+
+Our first theorem bounds $\dimH S_V(K)$ by the packing dimension of $K$.
+
+\begin{theorem}\label{thm:packing}
+For every integer pair $1\le k<n$ and every compact set $K\subset\R^n$,
+\[
+  \dimH S_V(K)\le \frac{n-k+\dimP K}{2}
+\]
+for almost every $V\in G(n,k)$.
+\end{theorem}
+
+In particular, Conjecture~\ref{conj:he} holds for every compact set $K$ with $\dimP K\le n-k+2$. Since $\dimP K\le n$ always, the theorem also contains the general bound $n-k/2$ and the conjecture for $k=2$, both of which Yuming He had obtained before.
+
+Our second theorem improves the general bound $n-k/2$ for every $k\ge 3$, uniformly over all compact sets, also when $K$ has full packing dimension $\dimP K=n$.
+
+\begin{theorem}\label{thm:strict}
+For each integer pair $3\le k<n$, there exists a constant $\varepsilon_{n,k}>0$, depending only on $n$ and $k$, such that for every compact set $K\subset\R^n$,
+\[
+  \dimH S_V(K)\le n-\frac{k}{2}-\varepsilon_{n,k}
+\]
+for almost every $V\in G(n,k)$. In the case $n=5$, $k=3$, one may take $\varepsilon_{5,3}=1/125=0.008$, giving $\dimH S_V(K)\le 3.492$ for almost every $V\in G(5,3)$.
+\end{theorem}
+
+Combining Theorems~\ref{thm:packing} and~\ref{thm:strict} gives, for every $3\le k<n$ and every compact $K\subset\R^n$,
+\[
+  \dimH S_V(K)\le \min\left\{n-\frac{k}{2}-\varepsilon_{n,k},\,\frac{n-k+\dimP K}{2}\right\}
+\]
+for almost every $V\in G(n,k)$, and for three-planes in $\R^5$
+\[
+  \dimH S_V(K)\le \min\left\{3.492,\,1+\tfrac{1}{2}\dimP K\right\}
+\]
+for almost every $V\in G(5,3)$ (Figure~\ref{fig:front}, right). For arbitrary compact sets $K\subset\R^5$, the conjectured bound $3$ remains open here. Table~\ref{tab:summary} compares these bounds with the earlier ones and with the conjecture.
+
+The visibility problem itself concerns the points $x\in K$ for which the half-line $x+[0,\infty)e$ meets $K$ only at $x$, for a typical unit vector $e$. Orponen and Rutar~\cite{OR} proved the sharp upper bound $3/2$ for the dimension of this visible part in the plane, and He, Jian, and Liang~\cite{HJL} deduced from it the sharp bound $n-1/2$ in $\R^n$. For $k=1$ the set $S_V(K)$ is contained in the visible part in each of the two directions of the line $V$. For larger $k$, the whole punctured plane $(x+V)\setminus\{x\}$ must avoid $K$. The proofs in this paper do not use the results on visible parts.
+
+\subsection{Overview of the proofs}
+
+Suppose there is a positive-measure family of directions $V\in G(n,k)$ for which $S_V(K)$ has large Hausdorff dimension. By measurable selection and Frostman's lemma, we place $s$-Frostman test measures $\sigma_V$ on compact subsets of $S_V(K)$ and average them over $V$ to obtain a spatial source measure $\mu_0=\int\sigma_V\dd V$. For a fixed direction $V$, a compact subset of $S_V(K)$ and a disjoint compact subset of $K$ have disjoint projections in $V^\perp$. In Section~\ref{sec:proj} (Lemma~\ref{lem:pair}), this geometric disjointness is converted via Fourier analysis into vanishing moments for the pairing between the projected source $P\mu$ and the projected test $\nu=P\sigma$, yielding quantitative upper bounds on the mollified pairing $J(r)=\int(\varphi_r*P\mu)\dd\nu$. Comparing upper and lower bounds on $J(r)$ over dyadic cubes immediately proves Theorem~\ref{thm:packing} in Section~\ref{sec:packing}.
+
+To establish the uniform qualitative gain $\varepsilon_{n,k}>0$ in Theorem~\ref{thm:strict}, we argue by contradiction along a putative sequence with $s\uparrow s_0=n-k/2=m+k/2$ (Section~\ref{sec:ranges}). In each member of the sequence, choose a shrinking interval of lower dyadic local dimensions of $\mu_0$ carrying positive mass; passing to a subsequence, the centers converge to some $d_*\in[s_0,n]$, splitting the analysis into three regimes:
+\begin{enumerate}[leftmargin=2em]
+\item \emph{Lower range ($d_*=s_0$, Section~\ref{sec:lg}):} We average over hyperplanes in the output space $V^\perp$, using a dichotomy between dense and non-dense output cells to obtain an annular Fourier gain (Lemma~\ref{lem:lg-annulus}) that pushes the spatial lower local dimension strictly above $s_0$ (Theorem~\ref{thm:lg}). This is for $m\ge 2$; when $m=1$, this range follows directly from Lemma~\ref{lem:pair}.
+\item \emph{Intermediate range ($s_0<d_*<n$, Section~\ref{sec:mg}):} After truncating high frequencies of $P\mu$, we compare a smooth low-pass approximation directly at separated test points against its local mollified average; bounded-degree polynomial interpolation in a cube rules out the resulting discrepancy (Theorem~\ref{thm:mg}).
+\item \emph{Upper range ($d_*=n$, Sections~\ref{sec:cg} and~\ref{sec:ug}):} We first prove a conditional projection estimate (Theorem~\ref{thm:cg}) showing that, for almost every line $W$, averaging $\sigma_A$ over $k$-planes containing $W$ and projecting onto $W^\perp$ preserves high lower local dimension. Combining this with the singleton pairing estimate produces many aligned pairs at a common scale and restricts the set of available line slopes; switching to a fresh matrix and testing $k$ independent directions yields a contradiction with exponent gap $k/2-1>0$ (Theorem~\ref{thm:ug}).
+\end{enumerate}
+
+Finally, in Section~\ref{sec:five}, we prove the explicit bound $\dimH S_V(K)\le 3.492$ for $n=5$, $k=3$. Using a varying-source lemma (Lemma~\ref{lem:vary}) together with the annular framework of Section~\ref{sec:lg}, after positive restrictions we obtain uniform ball exponents arbitrarily close to $d=2s-2=4.984$ for the spatial average $\mu$ and to $b=2s-5=1.984$ for the projected tests $\nu_A$. We then run two conditional counts---first with a line ($j=1$) and then with a $2$-plane ($j=2$) inside the $3$-plane $V_A$---tracking actual measured cell masses at the observation scales. Neither count assumes that local dimensions exist as limits, and the two counts may operate at entirely different scales. Combining the resulting linear inequalities between the two conditional threshold exponents yields the contradiction at $s=3.492$.
+
+\subsection{Notation and conventions}
+
+All measures are finite Borel (or universally measurable, after completion) measures unless otherwise specified. A positive measure $\rho$ on $\R^d$ has \emph{ball exponent $s$}, or is \emph{$s$-Frostman}, if there is a constant $C$ such that $\rho(B(x,r))\le C r^s$ for all $x\in\R^d$ and all $0<r\le 1$. The notation $X\lesssim Y$ means $X\le CY$ for a constant $C$ independent of the small scales in question (subscripts indicate parameters on which $C$ may depend), and $X\asymp Y$ means $X\lesssim Y\lesssim X$. We use the Fourier transform convention
+\[
+  \widehat\rho(\xi)=\int e^{-2\pi i x\cdot\xi}\dd\rho(x).
+\]
+For a linear map $P$, we denote the pushforward of a measure $\rho$ by $P_\#\rho$, and write simply $P\rho$ when no confusion can arise. For dyadic $r=2^{-j}$ ($j\ge 0$), $Q_r(x)$ denotes the half-open dyadic cube of side length $r$ containing $x$.
+
+\section{A projection pairing estimate}\label{sec:proj}
+
+Let $1\le k<n$ and $m=n-k$. Fix a compact set $K\subset\R^n$ and a finite positive measure $\mu$ on $K$ satisfying $\mu(B(x,t))\lesssim t^d$ for some $d>m$. For $V\in G(n,k)$, write $P$ for orthogonal projection onto $V^\perp$ and $P\mu$ for the pushforward measure. Choose a smooth, compactly supported, nonnegative radial mollifier $\varphi$ on $\R^m$ with $\int\varphi=1$ and $\varphi(0)>0$, and set $\varphi_r(b)=r^{-m}\varphi(b/r)$.
+
+\begin{lemma}\label{lem:pair}
+For almost every $V\in G(n,k)$, let $\sigma$ be any nonzero finite positive measure supported on a compact subset of $S_V(K)$. Put $\nu=P\sigma$ and
+\[
+  C(t)=\iint {\bf 1}_{|b-b'|\le t}\dd\nu(b)\dd\nu(b'),\qquad
+  b_*=\liminf_{t\downarrow 0}\frac{\log C(t)}{\log t},\qquad
+  J(r)=\int (\varphi_r*P\mu)(b)\dd\nu(b).
+\]
+Then $0\le b_*\le m$ and, for every $\eta>0$,
+\begin{equation}\label{eq:pairup}
+  J(r)\lesssim_\eta r^{(d+b_*-2m)/2-\eta}\qquad (0<r\le 1).
+\end{equation}
+The implicit constant may depend on the measures and the direction $V$.
+\end{lemma}
+
+\begin{proof}
+Partitioning a bounded region into cubes of diameter $t$ and using Cauchy's inequality gives $C(t)\gtrsim_\nu t^m$. The same partition, using $2ab\le a^2+b^2$ for nearby cube masses, gives $C(Lt)\lesssim (1+L)^m C(t)$ for $L\ge 1$. Thus $b_*\in[0,m]$ and we may use dyadic scales throughout.
+
+Use a smooth dyadic partition of frequency space into a low-frequency ball and annuli $|\xi|\asymp 1/t$ for $0<t\le 1$. On such a base annulus the squared $L^2$ norm of $\widehat\nu$ is $O(t^{-m}C(t))$. Indeed a Gaussian majorant gives this estimate by the preceding bound on $C(Lt)$. The same bound applies to the sum of squares over any partition of $\sigma$ into positive pieces, by positivity of the Gaussian kernel in the pair integral.
+
+For the source, rotation averaging and a Gaussian majorant give
+\[
+  \int_{G(n,k)}\int_{\substack{\xi\in V^\perp\\|\xi|\asymp 1/t}}
+    |\widehat\mu(\xi)|^2\dd\xi\dd V
+  \ \lesssim\ t^k \int_{|\xi|\lesssim 1/t}|\widehat\mu(\xi)|^2\dd\xi
+  \ \lesssim_\mu\ t^{d-m}.
+\]
+The factor $t^k$ follows by comparing the two radial volume elements. For the second bound use $\mu(B(x,t))\lesssim t^d$ and Gaussian decay. Again the estimate holds for the square sum over a fixed spatial partition of $\mu$. In particular include dyadic cubes of side $R$ for every $t\le R\le 1$. For any $\epsilon>0$, outside a null set the source norms and these square sums after taking square roots are $O_{V,\epsilon}(t^{(d-m)/2-\epsilon})$. This follows by Chebyshev and Borel--Cantelli, since there are $O(1+|\log t|)$ choices of $R$. Take a countable sequence of $\epsilon$ decreasing to zero. No test measure was used to select the directions.
+
+Set $\alpha=(d+b_*-2m)/2$. By Cauchy--Schwarz, the absolute integral of the product $\widehat{P\mu}\,\overline{\widehat\nu}$ on an annulus is $O_\epsilon(t^{\alpha-\epsilon})$ for every $\epsilon>0$, using smaller losses in the preceding estimates. If $\alpha\le 0$, summing with the rapidly decreasing multiplier $\widehat\varphi(r\xi)$ proves \eqref{eq:pairup}.
+
+Suppose $\alpha>0$. For every polynomial $p$ of degree $j<\alpha$ we claim
+\begin{equation}\label{eq:zeros}
+  \int_{V^\perp} p(\xi)\widehat{P\mu}(\xi)\overline{\widehat\nu(\xi)}\dd\xi=0.
+\end{equation}
+The integral converges absolutely, by taking $\epsilon<\alpha-j$. To check vanishing, insert the factor $\widehat\varphi(h\xi)$ and let $h$ tend to zero. In space this tests derivatives of a compactly supported mollifier. Partition both spatial measures into cubes of side $R$. For cube pairs at distance at least $R$, the projected supports are disjoint compact sets by the singleton property, so the mollified contribution vanishes for small enough $h$ at fixed $R$.
+
+For the remaining pairs, the kernel of the smooth low-frequency cutoff to $|\xi|\lesssim 1/R$ with the polynomial factor is bounded by $O(R^{-m-j})$, uniformly in $h$. The contribution is $O(R^{d-m-j})$ by the ball bound and the bounded number of neighbors per cube. This tends to zero since $j<\alpha\le(d-m)/2$. For the higher annuli, Cauchy--Schwarz over neighboring cubes and the square-sum estimates bound the contribution by
+\[
+  O_\epsilon\left(\sum_{t\le R}t^{\alpha-j-\epsilon}\right)=o(1).
+\]
+Let $h\to 0$ and then $R\to 0$. This proves \eqref{eq:zeros}.
+
+Let $L$ be the largest integer strictly below $\alpha$. In the Fourier expression for $J(r)$ subtract the Taylor polynomial of $\widehat\varphi(r\xi)$ at zero through degree $L$ by \eqref{eq:zeros}. The remainder is $O((r/t)^{L+1})$ for $t\ge r$ and $O((r/t)^L)$ for $t<r$. Since $L<\alpha\le L+1$, summing against $t^{\alpha-\epsilon}$ gives \eqref{eq:pairup} for arbitrarily small $\epsilon<\alpha-L$. The low-frequency ball costs $O(r^{L+1})$.
+\end{proof}
+
+\section{Proof of the packing dimension estimate}\label{sec:packing}
+
+We now prove Theorem~\ref{thm:packing} by making two comparisons of the pairing $J(r)$ from Lemma~\ref{lem:pair}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:packing}]
+Suppose first that the number of dyadic $r$-cubes meeting $K$ is $O(r^{-D})$. Fix $m<s<D$ with $2s>D+m$. Suppose for a positive-measure family of directions $V\in G(n,k)$ there are nonzero positive measures $\sigma_V$, of mass at most one, supported on compact subsets of $S_V(K)$, satisfying $\sigma_V(B(x,t))\le t^s$. We may choose the measures measurably and use zero elsewhere.
+
+For clarity, the relation $x\in S_V(K)$ is $G_\delta$ in $(V,x)$, by excluding another point of $K$ at distance at least $1/j$ for each $j\ge 1$. The same compact-witness test makes $F\subset S_V(K)$ a Borel condition on nonempty compact $F\subset K$ and $V$. The support, mass, and ball conditions on a measure carried by $F$ are Borel, using a countable base of balls. The Jankov--von Neumann uniformization theorem~\cite{Kechris} therefore gives universally measurable choices, which suffice after completion of the direction measure.
+
+Form $\mu_0=\int\sigma_V\dd V$. For the half-open dyadic cubes $Q_r(x)$ containing $x$, define
+\[
+  a(x)=\liminf_{r\downarrow 0}\frac{\log\mu_0(Q_r(x))}{\log r},\qquad
+  d_0=\operatorname*{ess\,inf}_{\mu_0}a(x).
+\]
+Here and below limits involving cubes use dyadic $r$. We have $s\le d_0\le D$. The lower bound uses the ball estimate, and the upper bound follows since the cubes of mass below $r^{D+\epsilon}$ have total mass $O(r^\epsilon)$ at each scale.
+
+Choose $\epsilon>0$ so small that $d=d_0-\epsilon>m$ and $8\epsilon<2s-D-m$. Choose a Borel set $E$ of positive $\mu_0$-measure on which $a(x)\le d_0+\epsilon$ and $\mu_0(Q_r(x))\lesssim r^d$ uniformly. This is possible by the definition of $d_0$ and a countable exhaustion. Put $\mu=\mu_0|_E$. Then $\mu(B(x,r))\lesssim r^d$ by dyadic covering. By dyadic differentiation $\mu(Q_r(x))/\mu_0(Q_r(x))\to 1$ at $\mu$-almost every point. The cube count applied to $\mu$ as above also gives an eventual lower mass bound. Consequently, at $\mu$-almost every $x$,
+\begin{align}
+  \mu(Q_r(x))&\ge r^{D+\epsilon} &&\text{for all sufficiently small }r,
+       \label{eq:all}\\
+  \mu(Q_r(x))&\ge r^{d+3\epsilon} &&\text{for infinitely many }r.
+       \label{eq:often}
+\end{align}
+
+Since $\mu=\int(\sigma_V|_E)\dd V$, choose a direction satisfying Lemma~\ref{lem:pair} in which $\sigma_V|_E$ is nonzero and both conditions hold almost everywhere for that measure. Take a compact restriction $\sigma$ of positive mass on which \eqref{eq:all} holds uniformly and \eqref{eq:often} holds almost everywhere. Use the notation of Lemma~\ref{lem:pair}.
+
+First, $\mu(Q)\gtrsim r^{D+\epsilon-s}\sigma(Q)$ on every sufficiently small $r$-cube. Replacing the second point of a projected pair by any point of its spatial cube increases projected distance by at most $\sqrt n\,r$. Hence for a fixed sufficiently large $c$,
+\[
+  J(cr)\gtrsim r^{D+\epsilon-s-m} C(r).
+\]
+Combining with \eqref{eq:pairup} and taking the lower limit of logarithmic exponents, then letting $\eta\downarrow 0$, gives
+\begin{equation}\label{eq:lower}
+  b_*\ge s-D-\epsilon+\frac{d+b_*}{2},\qquad
+  b_*\ge d+2s-2D-2\epsilon.
+\end{equation}
+
+Next, let $\tau_r$ be the restriction of $\sigma$ to those cubes where $\mu(Q)\ge r^{d+3\epsilon}$. The same replacement for pairs from $\tau_r$, followed by Cauchy's inequality on an $m$-dimensional grid, gives
+\[
+  J(cr)\gtrsim r^{d+3\epsilon-s-m}
+    \iint {\bf 1}_{|P(x-y)|\le r}\dd\tau_r(x)\dd\tau_r(y)
+  \gtrsim r^{d+3\epsilon-s}\tau_r(K)^2.
+\]
+By \eqref{eq:pairup} with $\eta=\epsilon$ and \eqref{eq:lower},
+\[
+  \tau_r(K)^2\lesssim r^{2s-D-m-5\epsilon}.
+\]
+The exponent is positive, so the masses are summable over dyadic scales. This contradicts \eqref{eq:often} for $\sigma$-almost every point.
+
+Finally, if $\dimH S_V(K)>s$, compact approximation for Borel sets and Frostman's lemma~\cite{Mattila} supply a test measure as above. Take countably many $s$. If $K$ has upper box dimension at most $D>m$, apply the preceding argument with $D'>D$ and let $D'$ decrease to $D$ through a sequence (the case $D\le m$ follows directly from $\dimH K\le D$). The characterization of packing dimension by countable covers of bounded upper box dimension~\cite{Mattila} then gives the theorem, by taking closures of the covering sets and intersecting with $K$: at points retained, restriction preserves the singleton property. When $\dimP K\le m$ the claim follows directly from $\dimH K\le\dimP K$.
+\end{proof}
+
+\section{Reduction to three local-dimension ranges}\label{sec:ranges}
+
+Fix $k\ge 3$ and $m\ge 1$, and write $s_0=n-k/2=m+k/2$. Suppose no positive gain $\varepsilon_{n,k}>0$ works uniformly for these dimensions in Theorem~\ref{thm:strict}. Then there is a sequence $s\uparrow s_0$ and, for each member of the sequence, a compact set $K$ in the unit ball of $\R^n$ and a nonzero measurable family of tests $\sigma_V$ as in Section~\ref{sec:packing}, with $\|\sigma_V\|\le 1$ and $\sigma_V(B(x,t))\le t^s$. Indeed, our supposition gives a positive-measure family of directions $V$ for which $\dimH S_V(K)>s$ for each $s<s_0$; use the selection argument of Section~\ref{sec:packing} after a rescaling. Zero tests are permitted, and a nonzero family means positive integrated mass.
+
+After rotation we may work in a fixed bounded graph chart with positive integrated mass; a finite collection of rotated charts suffices. Use Lebesgue measure on matrices by incorporating the bounded density into the tests and scaling down by a constant if necessary. In this chart, $V_A=\{(u,Au):u\in\R^k\}$ and $P_A(u,v)=v-Au$. Distances after $P_A$ are uniformly comparable to distances after orthogonal projection onto $V_A^\perp$. When using results stated with invariant measure, one can equally absorb the inverse density on this bounded chart.
+
+Let $\mu_0$ be the average for the chosen family in each member. Its lower dyadic local dimensions lie almost surely in $[s,n]$, by the ball bound and cube counting. Take intervals of lengths tending to zero carrying positive mass of that distribution, and pass to a subsequence so their centers converge to some $d_*\in[s_0,n]$.
+\begin{enumerate}[leftmargin=2em]
+\item If $d_*=s_0$ and $m\ge 2$, apply Theorem~\ref{thm:lg} below with $L=0$, $d=s$, and $h=\max(0,s-k)$. The ball bound for the projected test follows by covering the inverse image in the unit ball of a base ball of radius $r$ by $O(r^{-k})$ balls of radius $O(r)$. For $s$ sufficiently close to $s_0$ the hypotheses hold, since $h\le m-3/2$ and $s+h$ tends to a number at least $2m$. The resulting uniform positive gap above $s$ is incompatible with the chosen intervals.
+\item If $s_0<d_*<n$, apply Theorem~\ref{thm:mg}. It excludes even a sequence with arbitrarily small positive masses in the intervals.
+\item If $d_*=n$, restrict to a positive part of the indicated stratum with a uniform ball bound of exponent tending to $n$. This follows by countable exhaustion of the eventual dyadic upper mass bounds with an arbitrarily small loss, as in Section~\ref{sec:packing}. Restrict all tests to this same spatial set so their average is the restricted measure. Theorem~\ref{thm:ug} rules this out using the conditional projection estimate of Theorem~\ref{thm:cg}.
+\end{enumerate}
+
+For completeness, when $m=1$ the first case ($d_*=s_0$) follows directly from Lemma~\ref{lem:pair}. In fact, the average has ball exponent $s>2$ for all sufficiently late members. The pairing is $O_V(r^{(s-2)/2-\delta})$ for every $\delta>0$, since $b_*\ge 0$. At cubes of mass at least $r^t$, the same second comparison as in Section~\ref{sec:packing} gives
+\[
+  r^{t-s}\tau_r(K)^2\lesssim_V r^{(s-2)/2-\delta},
+\]
+where $\tau_r$ is the restriction of the test to these cubes. Hence at almost every point of the average the lower local dimension is at least $s+(s-2)/2$, by summability for each $t$ strictly below that value and integration of the almost-everywhere conclusion in $V$. (This argument is included for completeness, since Yuming He's reported sharp bound for $k=n-1$ already covers $m=1$.)
+
+We next prove the estimates used in these three steps.
+
+\section{Averaging over hyperplanes in the output space}\label{sec:lg}
+
+Fix $m\ge 2$, $k\ge 3$, $n=m+k$, and set
+\[
+  j=m-1,\qquad s_0=m+k/2,\qquad c=\frac{1}{4096kj}.
+\]
+For $z=(u,v)\in\R^k\times\R^m$ let $P_Az=v-Au$ and $V_A=\ker P_A$, with $A$ in a bounded chart of real $m\times k$ matrices.
+
+We give a pairing estimate that also allows cancellation of derivatives. Let $L\ge 0$ be an integer. Assume the source and test exponents $d,h$ satisfy
+\begin{equation}\label{eq:lg-range}
+  0\le h\le j-\tfrac{1}{2},\qquad d>m+L,\qquad
+  d+h\ge 2m+2L-2c.
+\end{equation}
+A $0$-ball bound here simply means bounded mass.
+
+\begin{theorem}\label{thm:lg}
+Let $K\subset\R^n$ be compact and $\sigma_A$ a measurable family of positive measures supported on compact subsets of $S_{V_A}(K)$, zero outside the chart, with uniformly bounded mass. Let $\mu$ be a fixed finite positive measure on $K$ with ball exponent $d$, and assume $\nu_A=(P_A)_\#\sigma_A$ has a uniform $h$-ball bound, with \eqref{eq:lg-range}. For any fixed Schwartz function $\varphi$ on $\R^m$, writing $\varphi_l(y)=l^{-m}\varphi(y/l)$, we have
+\begin{equation}\label{eq:lg-pair}
+  \int\left|\int(\varphi_l*(P_A)_\#\mu)(y)\dd\nu_A(y)\right|\dd A
+    \lesssim l^{L+3c}\qquad (0<l<1).
+\end{equation}
+If $\mu=\int\sigma_A\dd A$ and the tests $\sigma_A$ have a uniform $s$-ball bound, then at $\mu$-almost every $z$,
+\[
+  \liminf_{r\downarrow 0}\frac{\log\mu(Q_r(z))}{\log r}\ge s+L+3c,
+\]
+using half-open dyadic cubes $Q_r(z)$ and dyadic $r$.
+\end{theorem}
+
+For example, when $0\le L<k/2-1$ one may take $d=s_0+L-c$ and $h=\max(0,m-k/2+L-c)$. For $L=0$ and $s\ge s_0-c$, the required bounds for the average and the projected tests follow from the $s$-ball bound on $\sigma_A$. Indeed, each inverse image of an output $r$-ball inside the bounded spatial region can be covered by $O(r^{-k})$ balls of radius $O(r)$.
+
+The proof uses two descriptions of the same projected test. In the first, we average out the matrix row perpendicular to a chosen output hyperplane: small masses in this average give a gain in the Fourier integral, while large masses leave few possible cells in the hyperplane. In the second description, we use precisely that list of cells and vary the last row, which is still free; this step uses only the mean squared density of a $j$-dimensional projection of the source.
+
+\subsection{An annular estimate}
+
+\begin{lemma}\label{lem:lg-annulus}
+Consider a finite collection of positive source measures $\rho_i$ on $K$ and measurable families of positive test measures $\nu_{A,i}$ in a fixed bounded set in $\R^m$, zero outside the chart. Assume $\rho=\sum_i\rho_i$ and $\nu_A=\sum_i\nu_{A,i}$ have bounded masses and uniform ball exponents $d$ and $h$ satisfying \eqref{eq:lg-range}. For $\psi$ smooth and supported where $1/2\le|\xi|\le 2$, put
+\[
+  F_i(A,y)=\int e^{2\pi i \xi\cdot y}\psi(r\xi)\widehat\rho_i(-A^\top\xi,\xi)\dd\xi.
+\]
+For $0<r<1$ we have
+\begin{equation}\label{eq:lg-gain}
+  \sum_i\int\!\!\int |F_i(A,y)|\dd\nu_{A,i}(y)\dd A \lesssim r^{L+3c}.
+\end{equation}
+The constants are uniform in the number of pieces and for bounded families of smooth functions $\psi$ on this annulus.
+\end{lemma}
+
+\begin{proof}
+We use the parameters
+\[
+  a=h+\tfrac{1}{8},\qquad \lambda=\frac{1}{64k},\qquad \delta=\frac{\lambda}{4}.
+\]
+Write $e\in S^{m-1}$ for a unit vector, $U=e^\perp$ in the output space, and $\pi_U$ for orthogonal projection onto $U$. Use probability measure on the sphere and measurable orthonormal frames in $U$. Write
+\[
+  w=\pi_U A,\qquad B=e^\top A,\qquad b=\pi_U y,\qquad b'=e\cdot y.
+\]
+Thus $\dd A=\dd w\dd B$. Use bounded boxes for $w,B$ that contain the chart in every such frame.
+
+\paragraph{Basic square estimates.}
+For fixed $\xi$, change the matrix coordinate parallel to $\xi$ in each column of $A$ to its dot product with $\xi$. By a Gaussian majorant,
+\begin{equation}\label{eq:lg-src}
+  \sum_i\int_{\mathrm{chart}}\int_{|\xi|\asymp 1/r}
+    |\widehat\rho_i(-A^\top\xi,\xi)|^2\dd\xi\dd A
+  \lesssim r^k\sum_i\int_{|\zeta|\lesssim 1/r}
+    |\widehat\rho_i(\zeta)|^2\dd\zeta
+  \lesssim r^{d-m}.
+\end{equation}
+In space the Gaussian compares points within distance $O(r)$ up to rapidly decreasing tails. The same-piece pair measures sum to at most the full pair measure. Likewise, for complex tests dominated by $\nu_{A,i}$, the sum of squared Fourier norms on the output annulus is $O(r^{h-m})$ at each $A$. These bounds allow insertion of arbitrary phases or restrictions on the tests that are independent of frequency.
+
+We also use the angular estimate
+\begin{equation}\label{eq:lg-angle}
+  \int_E\int {\bf 1}_{|\pi_U(y-z)|\le C r}\dd\nu_A(z)\dd e
+    \lesssim r^h p^{1-h/j}
+  \qquad (|E|\le p\le 1).
+\end{equation}
+For fixed $z$ the allowed $e$ have measure at most $\min(p,C'(r/|y-z|)^j)$ by two spherical caps. Split the $z$ integral at $r p^{-1/j}$ and sum larger shells using $h<j$. This includes $h=0$.
+
+\paragraph{The transverse estimate.}
+Split the multiplier by a smooth cutoff equal to one for $|e\cdot\xi|\le r^{\lambda-1}$ and zero for $|e\cdot\xi|>2r^{\lambda-1}$. Write $F^{\mathrm{tr}}_{i,e}$ for the part with the complementary cutoff. For an $r$-cube $I$ in $U$ with center $b_I$, define
+\[
+  H_i(e,w,I)=r^{-j}\int (1+|\pi_Uv-wu-b_I|/r)^{-M}\dd\rho_i(u,v)
+\]
+with $M$ a fixed integer greater than $2n$. We claim
+\begin{equation}\label{eq:lg-slice}
+  \int_B \sup_{b\in I,\ b'\in\R} |F^{\mathrm{tr}}_{i,e}(A,b+b'e)|^2\dd B
+  \lesssim r^{d-m-1-k\lambda} H_i(e,w,I).
+\end{equation}
+Transform in $b'$ with dual variable $t$. Apart from a bounded cutoff in $t$, the result is
+\[
+  \int e^{-2\pi i t(e\cdot v-Bu)} r^{-j}\Phi_e((b-\pi_Uv+wu)/r,rt)\dd\rho_i(u,v),
+\]
+where $\Phi_e$ is the inverse Fourier transform in the $j$ coordinates in $U$ of the rotated $\psi$. Expand in a Fourier series in the last argument on a fixed interval strictly containing $[-2,2]$. The coefficients $q$ are Schwartz on $U$ with rapidly summable seminorms uniformly in $e$. For each coefficient the measure whose transform is evaluated at $(-tB,t)$ is independent of $t$; it is the image under $(u,v)\mapsto(u,e\cdot v)$ of
+\[
+  r^{-j} q((b-\pi_Uv+wu)/r)\dd\rho_i(u,v).
+\]
+Up to summable constants its total variation is bounded by $C H_i$, and its $r$-ball masses in total variation by $C r^{d-j}$. Indeed, subdivide the omitted coordinates $\pi_U v-wu$ into $r$-cubes; the preimage of the ball in each such cube has diameter $O(r)$ and the coefficient decays rapidly away from $b$. The same estimates hold after any fixed number of normalized derivatives $r\partial_b$.
+
+The squared Fourier norm on a ball of radius $C/r$ in $k+1$ dimensions is therefore $O(r^{-k-1}r^{d-j}H_i)$ by a Gaussian majorant. For $r^{\lambda-1}\le|t|\le 2/r$, changing $B$ to $-tB$ costs at most $r^{k-k\lambda}$. Plancherel in $b'$ and summation of the coefficient norms give a squared $L^2(\dd B\dd b')$ bound $C r^{d-j-1-k\lambda}H_i$ at every $b\in I$, also for the normalized derivatives. Apply rescaled Sobolev embedding on $I$ with values in $L^2(\dd b')$, taking more than $j/2$ derivatives; this uses the average of the preceding bounds over $I$. Bernstein in $b'$ costs $C/r$ in the squared norm, proving \eqref{eq:lg-slice}.
+
+\paragraph{The lists of output cells.}
+Define the measure $\Gamma_{e,w,i}$ on $U$ by
+\[
+  \Gamma_{e,w,i}=\int_B(\pi_U)_\#\nu_{A,i}\dd B.
+\]
+Call $(i,A,y)$ dense for $e$ if $\Gamma_{e,w,i}(B(\pi_U y,r))\ge r^a$, where the ball here is in $U$. For each $e,w,i$ put an $r$-cube $I$ of the grid of $U$ on a list if its triple enlargement has $\Gamma_{e,w,i}$-mass at least $r^a$. These lists are independent of $B$, and contain all the dense values of $b$. The union of the lists over $i$ has at most $C r^{-a}$ cubes for each $e,w$, by bounded overlap and the uniform mass bound.
+
+We need an estimate on the sum of $H_i$ over the lists. Let $f_{e,w}$ be the density of the image of $\rho$ under $(u,v)\mapsto\pi_Uv-wu$. Then
+\[
+  \int\!\!\int \|f_{e,w}\|_2^2\dd w\dd e\lesssim 1.
+\]
+In fact, the mean Fourier energy on an output annulus of radius $1/t$ is $O(t^{d-j})$. For fixed frequency in $U$, changing $w$ to its column dot products costs $O(t^k)$ as in \eqref{eq:lg-src}. Integrating the frequency over $U$ and then $e$ costs another $O(t)$ relative to full $m$-dimensional integration, by polar coordinates. Apply the ambient Gaussian bound and sum, since $d>j$; low frequencies use the mass bound. This proves existence of the densities almost everywhere as well.
+
+For every $b\in I$, the sum of $H_i(e,w,I)$ over all $i$ is bounded by a constant times the convolution of $f_{e,w}$ at $b$ with $r^{-j}(1+|\cdot|/r)^{-M}$. Integrating over the union of the listed cubes, of volume $O(r^{j-a})$, and using Cauchy--Schwarz gives
+\begin{equation}\label{eq:lg-list}
+  \int\!\!\int \sum_i\sum_{I\text{ listed for }i}H_i(e,w,I)\dd w\dd e
+    \lesssim r^{-j}r^{(j-a)/2}=r^{-(j+a)/2}.
+\end{equation}
+
+\paragraph{Triples dense for many directions.}
+Consider the integral of $|F_i|$ on dense triples, also integrating in $e$ and summing in $i$. For the part with $|e\cdot\xi|\le 2r^{\lambda-1}$, apply Cauchy--Schwarz in $i,A,\xi,e$ after taking the test phase giving the absolute value of that part. In the squared source norm we gain $r^\lambda$ over \eqref{eq:lg-src}, because for each frequency the permitted $e$ occupy a strip of that measure up to constants. With the test bound above the cost is at most
+\[
+  C r^{(d+h-2m+\lambda)/2}.
+\]
+For the transverse part, bound the integral over $\pi_U y\in I$ by the test mass there times the supremum in \eqref{eq:lg-slice}. Apply Cauchy--Schwarz over $i,I,e,w,B$. The squared mass factor is at most $C r^h$ by \eqref{eq:lg-angle} with $p=1$, since two points in the same projected cell have projected distance at most $\sqrt j\,r$. The second factor is bounded by \eqref{eq:lg-slice} and \eqref{eq:lg-list}. This gives the bound
+\[
+  C r^{(d+h-m-1-k\lambda-(j+a)/2)/2}.
+\]
+The full $F_i$ is independent of $e$. Hence on triples dense for a set of $e$ of measure at least $r^\delta$, the cost in \eqref{eq:lg-gain} is bounded by the sum of these two bounds multiplied by $r^{-\delta}$.
+
+\paragraph{Triples dense for few directions.}
+Restrict the tests to the remaining triples, taking the complex phase that gives $|F_i|$. For each frequency $\xi\ne 0$ average the integrand over unit vectors $e$ perpendicular to $\xi$. Equivalently one may first integrate in $e$ and then over $\xi\in U$ with weight $C_m|\xi|$. Indeed, both angular integrations use the same invariant probability on ordered orthogonal pairs, and the radial volume powers differ by one. This also holds for $m=2$, with the uniform probability on the two perpendicular unit vectors. Split according to density for this $e$. The test restrictions at this point depend on $i,A,y,e$, but are independent of the frequency within $U$.
+
+For the non-dense part integrate out $B$ before applying Cauchy--Schwarz. The source transform $\widehat\rho_i(-w^\top\xi,\xi)$ is independent of $B$. Its squared integral, with the indicated frequency weight, is bounded by $C r^{d-m}$ just as in \eqref{eq:lg-src}, using the orthogonal pair identity. Write $\Gamma'_{e,w,i}$ for the scalar-row average defined as for $\Gamma_{e,w,i}$ but with just the selected test points and without the phase. By the Gaussian bound in $U$ and the extra frequency weight of size $O(1/r)$, the squared test factor is at most
+\[
+  C r^{-m}\sum_i\int\!\!\int
+    \left(\int\Gamma'_{e,w,i}(B(b,r))\dd\Gamma'_{e,w,i}(b)\right)\dd w\dd e
+  \lesssim r^{a-m}.
+\]
+Here the original $\Gamma_{e,w,i}$ has ball mass less than $r^a$ at the selected points. To pass from the Gaussian to this pair count, enlarging the radius by $D\ge 1$ increases the pair count by at most $C(1+D)^j$, by partition into cells of diameter $r$ and $2xy\le x^2+y^2$ on neighboring cell masses. Thus this part costs $O(r^{(d+a-2m)/2})$.
+
+For the dense part leave $B$ inside Cauchy--Schwarz. The source bound is unchanged. In the test pair count keep the density restriction only on the first point, after passing from the Gaussian to balls as above. For this point the admissible $e$ have total measure below $r^\delta$. By \eqref{eq:lg-angle}, the squared test factor is therefore at most $C r^{h-m+\delta(1-h/j)}$. This gives the bound $O(r^{(d+h-2m+\delta(1-h/j))/2})$.
+
+The four exponents obtained, including the loss $\delta$ on the first two, are bounded below by $L-c$ plus, respectively,
+\[
+  \lambda/2-\delta,\qquad
+  (j-a)/4-k\lambda/2-\delta,\qquad
+  (a-h)/2,\qquad
+  \delta(1-h/j)/2.
+\]
+Each entry is at least $4c$ by the parameter choices and $j-h\ge 1/2$. This proves \eqref{eq:lg-gain}.
+\end{proof}
+
+\subsection{Cancellation on singleton sections}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lg}]
+Use a smooth radial cutoff equal to one on the unit ball and zero outside the ball of radius two. Decompose the identity into this cutoff and successive differences of its dyadic dilations. These differences are annular multipliers at scales $r=1/2,1/4,\ldots$. For any monomial $p$ of degree $q\le L$, the series of corresponding pairings with multiplier $p(\xi)$ converges absolutely as a series of numbers for almost every $A$, and in $L^1(\dd A)$. Indeed, each annular term has $L^1(\dd A)$ norm at most $C r^{L+3c-q}$ by Lemma~\ref{lem:lg-annulus}, taking the source $\mu$ and the test $\nu_A$. We claim that its sum, including the ball term, is zero.
+
+Partition $\mu$ and $\sigma_A$ in space into cubes of dyadic side $R$. For pairs of cubes at distance at least $R$, the projected supports are disjoint compact sets by the singleton condition. The low passes with multiplier $p$ tend to zero on each such pair at fixed $R$, since their kernels are dilations of Schwartz functions with an additional factor equal to the inverse scale to the power $q$. For the remaining pairs, the low pass at scale $R$ costs $O(R^{d-m-q})$ by the source ball bound and the kernel bound $O(R^{-m-q})$. Apply Lemma~\ref{lem:lg-annulus} to subsequent annuli with neighboring pairs as indices. Each spatial cube occurs a bounded number of times, and the test restrictions are projected after the spatial restrictions. Thus the sum of absolute values of these pairings has integral at most $C R^{L+3c-q}$ over $A$. Summability over dyadic $R$ shows this tail tends to zero for almost every $A$. As $d>m+L$, this proves the claim.
+
+In the Fourier expression for \eqref{eq:lg-pair}, subtract the Taylor polynomial of $\widehat\varphi(l\xi)$ at zero through degree $L$, interpreting its pairing by the preceding dyadic sum. On each annulus the remaining multiplier, after rescaling and division by $(l/r)^{L+1}$ for $r\ge l$ or $(l/r)^L$ for $r<l$, lies in a bounded family of smooth annular multipliers. This follows by Taylor's formula and rapid decay with all derivatives. The ball term costs $O(l^{L+1})$. Since $0<3c<1$, the annular bound yields
+\[
+  l^{L+1}+\sum_{r\ge l}(l/r)^{L+1}r^{L+3c}
+        +\sum_{r<l}(l/r)^L r^{L+3c}
+        \lesssim l^{L+3c}.
+\]
+This proves \eqref{eq:lg-pair}.
+
+Finally, take $\mu=\int\sigma_A\dd A$ with the additional uniform $s$-ball bound on $\sigma_A$. Choose $\varphi$ nonnegative and positive near zero. For $t<s+L+3c$, let $E_r$ be the union of the $r$-cubes with $\mu$-mass at least $r^t$, and let $\tau_{A,r}=\sigma_A|_{E_r}$. On all $r$-cubes $Q$ one has $\mu(Q)\gtrsim r^{t-s}\tau_{A,r}(Q)$. Replacing the second point of a pair at projected distance at most $r$ by an arbitrary point of its spatial cube increases that distance by at most $C r$. Thus for a sufficiently large fixed $C_0$,
+\begin{align*}
+  \int(\varphi_{C_0r}*(P_A)_\#\mu)\dd\nu_A
+  &\gtrsim r^{t-s-m}
+     \iint {\bf 1}_{|P_A(z-z')|\le r}\dd\tau_{A,r}(z)\dd\tau_{A,r}(z')\\
+  &\gtrsim r^{t-s}\tau_{A,r}(K)^2,
+\end{align*}
+using Cauchy--Schwarz on a grid of $O(r^{-m})$ output cells of diameter at most $r$. Apply \eqref{eq:lg-pair} and Cauchy--Schwarz in $A$ to get $\mu(E_r)\lesssim r^{(s+L+3c-t)/2}$. Summing in dyadic $r$ and taking a countable sequence of $t$ increasing to $s+L+3c$ proves the assertion.
+\end{proof}
+
+\section{Excluding intermediate spatial exponents}\label{sec:mg}
+
+Let $n=m+k$ and $s_0=m+k/2$. For dyadic $t$, $Q_t(x)$ denotes the half-open cube of side $t$ containing $x$, and lower local dimensions are computed on these cubes.
+
+\begin{theorem}\label{thm:mg}
+Fix $s_0<d_*<n$. There is no sequence of the following kind with $s\to s_0$ and $\delta\downarrow 0$. For each member, $K$ is compact in the unit ball of $\R^n$, and $\sigma_V$ are measurable tests of mass at most one, supported on compact subsets of $S_V(K)$, with $\sigma_V(B(x,t))\le t^s$. Their average $\mu_0=\int\sigma_V\dd V$ assigns positive mass to the set where
+\[
+  d_*-\delta \le \liminf_{t\downarrow 0}\frac{\log\mu_0(Q_t(x))}{\log t} \le d_*+\delta.
+\]
+\end{theorem}
+
+The main point is to compare two values of a smooth approximation to a projected measure. On a large collection of separated points the approximation must be small, while its average very close to each point must be large. A bounded-degree polynomial cannot do this if there are sufficiently many such points in a cube. The proof allows the exponent $d_*-s_0$ to be an integer.
+
+\subsection{Tests on cubes of large mass}
+
+Suppose there is such a sequence. Increase $\delta$ if necessary so $|s-s_0|\le\delta$. Put
+\[
+  j=d_*-s_0>0,\qquad D=(d_*-m)/2>j,
+\]
+where the last inequality follows from $d_*<n$. Fix one sufficiently late member. Constants may depend on this member and the direction chosen below, but not on the small dyadic scales.
+
+Restrict $\mu_0$ to a positive set $E$ in the displayed range on which $\mu_0(Q_t(x))\lesssim t^d$ uniformly, $d=d_*-2\delta$. Such a set exists by countable exhaustion. The restriction $\mu=\mu_0|_E$ has ball exponent $d$ by dyadic covering. By dyadic differentiation and the definition of the range, for $\mu$-almost every $x$ one has
+\begin{align}
+  \mu(Q_t(x))&\ge t^{n+\delta}
+       &&\text{at all sufficiently small scales},\label{eq:mg-all}\\
+  \mu(Q_t(x))&\ge t^{d_*+2\delta}
+       &&\text{at infinitely many scales}.\label{eq:mg-often}
+\end{align}
+For \eqref{eq:mg-all} one can simply count cubes of mass below the threshold and sum $O(t^\delta)$ over dyadic $t$.
+
+We use the projection estimates of Lemma~\ref{lem:pair} and its proof: for almost every $V$, letting $P$ be orthogonal projection onto $V^\perp$ and writing $P\mu$ for pushforward, for every nonzero test $\sigma$ supported on a compact subset of $S_V(K)$ with $\nu=P\sigma$,
+\[
+  C_\nu(t)=(\nu\times\nu)\{|p-q|\le t\},\qquad
+  b=\liminf_{t\downarrow 0}\frac{\log C_\nu(t)}{\log t},
+\]
+and any fixed nonnegative radial smooth compactly supported mollifier $\varphi$ positive near zero with $\varphi_t(p)=t^{-m}\varphi(p/t)$, we have for every $\epsilon>0$,
+\begin{align}
+  \int (\varphi_t*P\mu)\dd\nu &\lesssim_\epsilon t^{(d+b-2m)/2-\epsilon},\label{eq:mg-pair}\\
+  \|\widehat{P\mu}\|_{L^2(|\xi|\asymp 1/t)} &\lesssim_\epsilon t^{(d-m)/2-\epsilon}.\label{eq:mg-freq}
+\end{align}
+The full-measure set of directions is independent of the test.
+
+Since $\mu=\int(\sigma_V|_E)\dd V$, choose such a $V$ and a positive restriction $\sigma$ of $\sigma_V|_E$ on which \eqref{eq:mg-all} holds uniformly and \eqref{eq:mg-often} holds almost everywhere. On every sufficiently small $t$-cube we have $\mu(Q)\gtrsim t^{n+\delta-s}\sigma(Q)$. Replacing one point of each close projected pair by points of its spatial cube gives
+\[
+  \int(\varphi_{Ct}*P\mu)\dd\nu \gtrsim t^{n+\delta-s-m} C_\nu(t)
+\]
+for fixed large $C$. By \eqref{eq:mg-pair}, taking lower limits of logarithmic exponents and then $\epsilon\downarrow 0$ gives
+\begin{equation}\label{eq:mg-b}
+  b\ge d+2s-2n-2\delta\ge d_*-k-6\delta,\qquad
+  (d+b-2m)/2\ge j-4\delta.
+\end{equation}
+
+For dyadic $r$, let $\tau_r$ be the restriction of $\sigma$ to cubes in \eqref{eq:mg-often} at scale $r$, and let $\eta_r=P\tau_r$. There are arbitrarily small $r$ with $\|\tau_r\|\ge r^\delta$, since otherwise the masses would be summable. Use these scales below and abbreviate $\eta=\eta_r$. On $r$-cubes we have $\mu(Q)\gtrsim r^{j+3\delta}\tau_r(Q)$. In particular, for every $p\in V^\perp$,
+\begin{equation}\label{eq:mg-point}
+  (\varphi_{Cr}*P\mu)(p) \gtrsim r^{j+3\delta-m}\eta(B(p,r)).
+\end{equation}
+Integrate against $\eta\le\nu$ and use \eqref{eq:mg-pair} with $\epsilon=\delta$ and \eqref{eq:mg-b}. This gives the key bound
+\begin{equation}\label{eq:mg-close}
+  C_\eta(r)\lesssim r^{m-8\delta}.
+\end{equation}
+
+\subsection{Removing the high frequencies}
+
+Use a real even smooth Fourier cutoff equal to one on the unit ball and zero outside the ball of radius two. Write $L_t$ for the low pass of $P\mu$ with this cutoff at frequency $1/t$, and $F_t=L_{t/2}-L_t$. By \eqref{eq:mg-freq} with $\epsilon=\delta$,
+\[
+  \|F_t\|_2\lesssim t^{D-2\delta}.
+\]
+For any positive finite measure $\zeta$ on the base,
+\begin{equation}\label{eq:mg-test}
+  \int |F_t|\dd\zeta \lesssim t^{D-2\delta} t^{-m/2} C_\zeta(t)^{1/2}.
+\end{equation}
+Indeed, insert the complex phase giving the absolute value and use Cauchy--Schwarz on the annulus. The squared Fourier norm of the resulting complex measure on that annulus is bounded by a Gaussian majorant, giving $O(t^{-m}C_\zeta(t))$. This uses $C_\zeta(at)\lesssim (1+a)^m C_\zeta(t)$ for $a\ge 1$, by the grid estimate. The bound \eqref{eq:mg-test} holds also for $\varphi_{Cr}*F_t$, since its multiplier is bounded.
+
+For $\zeta=\nu$, use $C_\nu(t)\lesssim t^{b-2\delta}$ and \eqref{eq:mg-b} to obtain
+\begin{equation}\label{eq:mg-tail}
+  \int |F_t|\dd\nu+\int |\varphi_{Cr}*F_t|\dd\nu \lesssim t^{j-6\delta}.
+\end{equation}
+In particular, $L_t$ tends in $L^1(\nu)$ to a limit, and this limit is zero. To see the latter assertion, pair with an arbitrary restriction of $\nu$. The Fourier pairing is absolutely integrable by the same annular Cauchy--Schwarz bound. Thus the limit of the cutoff pairings equals the limit with multiplier $\widehat\varphi(t\xi)$ by dominated convergence. The latter is zero by \eqref{eq:mg-pair}, since restricting the test can only increase $b$ and \eqref{eq:mg-b} gives a strictly positive exponent. Every restriction of $\nu$ used here lifts to a restriction of $\sigma$ on the original compact support.
+
+On the other hand, applying \eqref{eq:mg-test} with $\zeta=\eta$, \eqref{eq:mg-close}, and the grid estimate gives
+\begin{equation}\label{eq:mg-local}
+  \int |F_t|\dd\eta+\int |\varphi_{Cr}*F_t|\dd\eta
+  \lesssim t^{D-2\delta}r^{-4\delta}\max\{1,(r/t)^{m/2}\}.
+\end{equation}
+Choose fixed $0<c<1/2$ and $c'>0$ so small that
+\[
+  (1-c)D-mc'/2>j.
+\]
+Let $t_0$ be dyadic and comparable to $r^{1-c}$. For $r^{1+c'}\le t\le t_0$ sum \eqref{eq:mg-local}. For $t<r^{1+c'}$ sum \eqref{eq:mg-tail}, using $(1+c')j>j$. For sufficiently small $\delta$ both sums are $O(r^{j+\kappa})$ with a fixed $\kappa>0$ independent of the member. Consequently,
+\begin{equation}\label{eq:mg-approx}
+  \int |L_{t_0}|\dd\eta+\int |\varphi_{Cr}*(P\mu-L_{t_0})|\dd\eta
+    \lesssim r^{j+\kappa}.
+\end{equation}
+The first term uses the zero limit on the test; the second uses ordinary convergence after mollification at fixed $r$.
+
+\subsection{Interpolation in a cube}
+
+Set $\epsilon_0=\kappa/16$ and take $\delta$ sufficiently small relative to $\epsilon_0,c,m$. The set where $\eta(B(p,r))<r^{m+\epsilon_0}$ has $\eta$-mass $O(r^{\epsilon_0})$ by counting base cells. By \eqref{eq:mg-point}, \eqref{eq:mg-approx}, and Markov's inequality, a set of $\eta$-mass at least $r^\delta/2$ satisfies
+\begin{equation}\label{eq:mg-two}
+  |L_{t_0}(p)|\le r^{j+\kappa/2},\qquad
+  (\varphi_{Cr}*L_{t_0})(p)\ge r^{j+\kappa/4}
+\end{equation}
+for all sufficiently small selected $r$. There are $\gtrsim r^{-m+10\delta}$ mutually $r$-separated such points: partition into cells of diameter $r$, apply Cauchy--Schwarz with \eqref{eq:mg-close}, then use a bounded coloring.
+
+Put $l=r^{1-c/2}$. Some $l$-cube contains $\gtrsim r^{10\delta}(l/r)^m$ selected points by the bounded support. Enlarge the cube concentrically by a fixed factor to $Q$ so as to include the supports of the mollifiers centered at these points. On $Q$ there is a polynomial $p_0$ of degree less than a fixed $q$ approximating $L_{t_0}$ uniformly to error $O(r^{j+\kappa})$. Indeed, derivatives of order $q$ are bounded by $C_q t_0^{-m-q}$ times the source mass, so Taylor's formula suffices upon choosing $q$ with $cq/2-m>j+\kappa$.
+
+On the disjoint $r/4$-balls about the selected points in $Q$, the polynomial satisfies
+\[
+  |p_0|\lesssim r^{j+\kappa/2}+(r/l)\sup_Q|p_0|.
+\]
+This uses \eqref{eq:mg-two} and the polynomial derivative bound on a cube, immediate by rescaling and equivalence of norms at fixed degree. The balls have relative volume $\gtrsim r^{10\delta}$ in $Q$. A polynomial of degree at most $q$ is bounded on a cube by $C_{q,m}v^{-q}$ times its supremum on a subset of relative volume $v>0$. Indeed, from a maximum point use polar integration to find a ray meeting the subset in length at least $c_m v$ times the side; select $q+1$ points on that ray spaced by at least $c_{q,m}v$ times the side and interpolate at the maximum point. We obtain
+\[
+  \sup_Q|p_0|\lesssim r^{-10q\delta}
+    \left(r^{j+\kappa/2}+r^{c/2}\sup_Q|p_0|\right).
+\]
+Take $10q\delta<\min(c/2,\kappa/4)$. Absorbing the last term and returning to $L_{t_0}$ contradicts the mollified lower bound in \eqref{eq:mg-two}, proving Theorem~\ref{thm:mg}.
+
+\section{Projecting conditional averages along a line}\label{sec:cg}
+
+Set $n=m+k$ with $k\ge 3$. Use graph coordinates $V_A=\{(u,Au):u\in\R^k\}$ with $A$ in a bounded set of real $m\times k$ matrices. Let $\sigma_A$ be a measurable family of positive measures of uniformly bounded mass on a common compact subset of $\R^n$, zero outside the chart. For $u\in S^{k-1}$ and $v\in\R^m$, write $W=\operatorname{span}(u,v)$ and set
+\[
+  \mu_W=\int_{Au=v}\sigma_A\dd A_{\mathrm{fib}},\qquad
+  \rho_W=(T_W)_\#\mu_W,\qquad T_W=P_{W^\perp},
+\]
+where $P_{W^\perp}$ is the orthogonal projection onto $W^\perp$. Here $\dd A_{\mathrm{fib}}$ is Euclidean volume in the free columns after choosing $u$ as the first basis vector, so $\dd A=\dd v\dd A_{\mathrm{fib}}$. The measures are unchanged if $u,v$ are simultaneously negated. For bounded $v$, the parameter measure $\dd u\dd v$ is comparable with invariant line measure; we only need the chart on a bounded set since $A$ is bounded.
+
+\begin{theorem}\label{thm:cg}
+Suppose the $\sigma_A$ have uniform ball exponent $s$ and $\mu=\int\sigma_A\dd A$ has ball exponent $d\ge s$. Write
+\[
+  N=n-1,\qquad \alpha=\frac{d-s}{k},\qquad a=\min\{N,s+(k-2)\alpha\}.
+\]
+For almost every $W$, at $\rho_W$-almost every $y$,
+\[
+  \liminf_{r\downarrow 0}\frac{\log\rho_W(B(y,r))}{\log r}\ge a.
+\]
+In particular, for any $a'<a$, countably many restrictions with ball exponent $a'$ exhaust $\rho_W$ up to a null set.
+\end{theorem}
+
+The estimate results from two different uses of the direction $u$. At high frequencies in $v$ we gain from averaging $u$ on the sphere. At low frequencies we remove cells in which too many slopes send $u$ into a small region; such coincidences cannot occur for many independent $u$ at once.
+
+\begin{proof}
+Use smooth radial annular pieces $\Delta_r$ in each $W^\perp$, obtained by differencing successive smooth Fourier cutoffs equal to one near zero, at dyadic scales $r\le 1$. We will show that, for any small $\epsilon>0$,
+\begin{equation}\label{eq:cg-split}
+  \Delta_r\rho_W=g_r(W,\cdot)+b_r(W,\cdot),\qquad
+  \|g_r\|_2^2\lesssim r^{a-N-\epsilon},\qquad
+  \|b_r\|_1\lesssim r^c
+\end{equation}
+for some $c=c(\epsilon)>0$. The norms integrate first on $W^\perp$ and then in $W$.
+
+\paragraph{Why the decomposition suffices.}
+For almost every $W$ these estimates hold on that fiber with losses, replacing $\epsilon$ by $2\epsilon$ and $c$ by $c/2$, by Markov's inequality and Borel--Cantelli. Fix such a $W$ and $0<p<a$. There are $O_W(r^{-p})$ dyadic $r$-cubes of mass at least $r^p$. Their fixed enlargements have union of volume $O_W(r^{N-p})$. The total mass of those cubes is bounded by a constant times the integral on this union of $\rho_W$ convolved with a nonnegative approximate identity at scale $r$. Use a normalized square of a real Schwartz function with compact Fourier support sufficiently close to zero and nonzero value at the origin. We can first take the smooth Fourier cutoff at scale $r$ and then convolve with this kernel, since the cutoff equals one on its Fourier support.
+
+For $r\le t\le r^\gamma$, sum the pieces in \eqref{eq:cg-split}. After convolution, the good parts contribute $O_W(r^{(a-p)/2-\epsilon})$ by Cauchy--Schwarz on the union and geometric summation of norms. The other parts contribute $O_W(r^{\gamma c/2})$ by the $L^1$ estimate. The coarser pieces together have sup norm $O_W(r^{-\gamma N})$ using only total mass. Choose $\gamma>0$ with $\gamma N<N-p$ and $\epsilon<(a-p)/2$. All three contributions are summable in dyadic $r$. One may include the neighboring cubes of the large cubes in the same argument by enlarging the union by a further fixed factor. This gives the ball conclusion by Borel--Cantelli and a countable choice of $p\uparrow a$. The assertion on restrictions follows by taking uniform starting scales in the resulting ball bounds.
+
+\paragraph{An angular sampling estimate.}
+For any $f$ on the matrix space supported in the fixed bounded chart, and $U\ge 1$,
+\begin{equation}\label{eq:cg-sampling}
+  \int_{S^{k-1}}\int_{|\tau|\asymp U}
+    |\widehat f(\tau\otimes u)|^2\dd\tau\dd u
+  \lesssim U^{1-k}\|f\|_2^2.
+\end{equation}
+Indeed, the image of this parameter measure gives mass at most $C U^{1-k}$ to each unit matrix ball: a longest row determines $u$ up to sign and angular error $O(1/U)$, after which $\tau$ is determined up to bounded error. Inserting a smooth cutoff equal to one on the support of $f$ and applying Cauchy--Schwarz in the resulting Fourier convolution bounds $|\widehat f|^2$ by a constant times its convolution with a rapidly decreasing positive kernel. Integrate this against the image measure and use Plancherel.
+
+We will pass from ambient frequency $\xi$ to $\xi\in W^\perp$. For smooth $G(W,\xi)$ supported on a bounded chart and $U\ge 1$,
+\begin{equation}\label{eq:cg-trace}
+  \int\int_{W^\perp,\,|\xi|\asymp 1/r}|G(W,\xi)|^2\dd\xi\dd W
+  \lesssim rU\int_{|\xi|\asymp 1/r}\int
+    \bigl(|G|^2+U^{-2}|\nabla_{u,v}G|^2\bigr)\dd u\dd v\dd\xi.
+\end{equation}
+For each fixed $\xi\ne 0$, restriction to the equator of directions perpendicular to $\xi$ costs $C U$ in this squared norm by the one-dimensional fundamental theorem of calculus and Cauchy--Schwarz in normal intervals of width comparable with $1/U$. Exchanging the two directions of an orthogonal pair and comparing radial volume elements gives the factor $r$. All chart changes have bounded derivatives on the support.
+
+\paragraph{High frequencies in the slope variable.}
+Put $T=r^{-\alpha}$. In the $v$ variable take a smooth low pass at frequency $T$, equal to one below $T$ and zero above $2T$, with Schwartz kernel $T^m\psi(T\,\cdot)$. Split the rest into smooth dyadic bands at $U\ge T$. After taking these pieces, multiply by a fixed smooth cutoff in $v$ that is one on the original bounded support.
+
+The $v$-Fourier transform of $\widehat{\mu_W}(\xi)$ is $\widehat f_\xi(\tau\otimes u)$ with $f_\xi(A)=\widehat{\sigma_A}(\xi)$. For the band at $U$, Plancherel in $v$ and \eqref{eq:cg-sampling} bound the inner integral on the right of \eqref{eq:cg-trace} by $C U^{1-k}\|f_\xi\|_2^2$. The same sampling proof works for the normalized derivatives because a derivative in $u$ divided by $U$ only inserts bounded matrix entries in $f_\xi$ and bounded frequency factors $\tau_i/U$. A normalized $v$-derivative costs a bounded factor or acts on the fixed cutoff. By Gaussian majorization,
+\[
+  \int_{|\xi|\lesssim 1/r}\|f_\xi\|_2^2\dd\xi\lesssim r^{s-n}.
+\]
+Thus after restriction and the bounded annular multiplier in spatial frequency, this band's squared norm is $O(r^{s-N}U^{2-k})$. Summing square roots costs a constant since $k>2$, giving a total squared norm $O(r^{s-N}T^{2-k})$. Include it in the good part. For identification of the sum on the trace, smooth low passes in $v$ converge weakly as spatial measures at almost every $(u,v)$ by Lebesgue differentiation on a countable dense family of continuous functions on the common compact support, including the constant one. The low passes have uniformly bounded total variation, since the masses of the measures $\mu_W$ are uniformly bounded and the rescaled kernels have bounded $L^1$ norm, so the convergence extends from this family to all continuous functions. This gives convergence of their spatial transforms at all $\xi$ simultaneously there, including $\xi\in W^\perp$.
+
+\paragraph{Low frequencies in the slope variable.}
+Before the fixed chart cutoff, the low pass is the signed measure
+\[
+  \lambda_{u,v}=\int T^m\psi(T(v-Au))\,\sigma_A\dd A.
+\]
+For each spatial dyadic $r$-cube $Q$, let $f_Q(A)=\sigma_A(Q)$, $M_Q=\mu(Q)$, and define
+\[
+  H_Q(u,v)=\int T^m(1+T^2|v-Au|^2)^{-M} f_Q(A)\dd A,\qquad
+  Z=r^{d-\alpha-\epsilon},
+\]
+where $M>m+2$ is fixed. This envelope bounds, up to a constant, the total variation on $Q$ of $\lambda_{u,v}$ and its first derivatives in $(u,v)$ divided by $T$. Also $|\nabla H_Q|\lesssim T H_Q$.
+
+In each cube multiply $\lambda_{u,v}|_Q$ by $\chi(H_Q/Z)$, where $\chi$ is smooth, between zero and one, one up to one, and zero after two. For the retained measure and its normalized first derivatives, the variation in each cube is $O(Z)$ and the sum of the variations is integrable uniformly in scale over $(u,v)$, since $\int H_Q(u,v)\dd v\lesssim M_Q$. This remains true after the fixed chart cutoff. The ambient squared Fourier norm up to frequency $C/r$, integrated in $(u,v)$, is $O(r^{-n}Z)$ by a Gaussian majorant using the cube bound. Apply \eqref{eq:cg-trace} with $U=T$. The resulting contribution to the squared norm of the good part is at most
+\[
+  C r^{-N} T Z=C r^{s+(k-2)\alpha-N-\epsilon}.
+\]
+
+\paragraph{Mass removed by the truncation.}
+Orthogonal projection does not increase variation and the spatial annular convolution has bounded $L^1$ norm. For the bad part it therefore suffices to bound
+\begin{equation}\label{eq:cg-bad}
+  \sum_Q\int H_Q(u,v){\bf 1}_{H_Q(u,v)>Z}\dd v\dd u.
+\end{equation}
+For each $u$, the set $E_Q(u)=\{v:H_Q(u,v)\ge Zr^{\epsilon/2}\}$ has volume at most $C M_Q r^{-\epsilon/2}/Z$. In the integral defining $H_Q$, the tail where $|T(v-Au)|>r^{-\epsilon/(8M)}$ costs a positive power of $r$ in \eqref{eq:cg-bad} by integration and $\sum_Q M_Q=O(1)$. On the rest, if $H_Q(u,v)>Z$ then $Au\in E_Q(u)$ for all small $r$; indeed, shifting the center of the envelope by this amount changes its values by a factor at most $C r^{-\epsilon/4}$. Consequently, it remains to bound
+\[
+  \sum_Q\int f_Q(A)p_Q(A)\dd A,\qquad
+  p_Q(A)=\Pr_u[Au\in E_Q(u)].
+\]
+
+The part where $p_Q(A)\le r^\eta$ costs $O(r^\eta)$. Otherwise, $k$ independent unit directions $u_i$ have all $Au_i\in E_Q(u_i)$ and $|\det(u_1,\dots,u_k)|\gtrsim r^{(k-1)\eta}$ with probability at least $c_k r^{k\eta}$. Indeed, at each successive choice avoid a strip of width $c r^\eta$ about a hyperplane containing the preceding vectors, taking $c$ sufficiently small. For fixed such directions the change of variables $A\mapsto(Au_1,\dots,Au_k)$ costs the inverse $m$-th power of their determinant. By Fubini, the remaining contribution is bounded by
+\[
+  C r^{s-(k+m(k-1))\eta}(r^{-\epsilon/2}/Z)^k\sum_Q M_Q^k
+  \ \lesssim\ r^{k\epsilon/2-(k+m(k-1))\eta},
+\]
+using $\sup_A f_Q(A)\lesssim r^s$, $\sum_Q M_Q^k\lesssim r^{(k-1)d}$, and $k\alpha=d-s$. Choose $\eta>0$ sufficiently small. This proves \eqref{eq:cg-split} and the theorem.
+\end{proof}
+
+\section{Excluding the upper spatial exponent}\label{sec:ug}
+
+Let $k\ge 3$, $m\ge 1$, $n=m+k$, $N=n-1$, and $s_0=m+k/2$. Write $z=(z_1,z_2)\in\R^k\times\R^m$, $V_A=\operatorname{graph} A$, and $P_Az=z_2-Az_1$ on a fixed bounded chart of $m\times k$ matrices.
+
+\begin{theorem}\label{thm:ug}
+There is no sequence with $s\to s_0$, $d\to n$ of the following kind. In each member, $K$ is compact in the unit ball and $\sigma_A$ are measurable tests of mass at most one, supported on compact subsets of $S_{V_A}(K)$, zero off the chart, with
+\[
+  \sigma_A(B(z,t))\le t^s,\qquad 0\ne\mu=\int\sigma_A\dd A,\qquad
+  \mu(B(z,t))\le C t^d.
+\]
+The constant $C$ may depend on the member.
+\end{theorem}
+
+Projecting along a line in $V_A$ gives two constraints at a common scale: many points must project close together, and at each such point only a small set of line slopes is available in many directions. We count pairs first with their original matrix and then test $k$ directions with a new matrix; the two bounds differ by a power $k/2-1$.
+
+\subsection{Projection estimates on the tests}
+
+Choose $\delta\downarrow 0$ along the putative sequence with $s\ge s_0-\delta$ and $d\ge n-\delta$. Fix one member for now; constants in this and the next subsection may depend on it. Use the projection pairing estimate of Lemma~\ref{lem:pair} in the following form: for a fixed source $\lambda$ with ball exponent $D>m$ on a compact set, almost every orthogonal projection $P$ onto dimension $m$ satisfies
+\begin{equation}\label{eq:ug-pair}
+  t^m\int(\varphi_{ct}*P\lambda)\dd\nu \lesssim t^{(D+b)/2-\delta}.
+\end{equation}
+Here $\nu=P\tau$ for any nonzero test $\tau$ supported on a compact subset of the corresponding singleton set, $b$ is the lower correlation dimension of $\nu$, $\varphi$ is a smooth compactly supported nonnegative radial mollifier positive near zero, and $c$ is any sufficiently large fixed number.
+
+First restrict the family, retaining positive integrated mass, so that
+\begin{equation}\label{eq:ug-base}
+  (P_A\sigma_A)(B(p,t))\lesssim t^{m-7\delta}.
+\end{equation}
+Indeed, $\mu(Q_t(z))\ge t^{n+\delta}$ eventually for $\mu$-almost every $z$, by counting the half-open dyadic $t$-cubes below this threshold and summing the exceptional masses. Transfer this to the tests and restrict to a common starting scale. Write $\tau$ for a nonzero restricted test. Then $\mu(Q)\gtrsim t^{n+\delta-s}\tau(Q)$ on every sufficiently small $t$-cube. Use the original $\mu$ as source and replace the second point of a close projected pair by any point of its spatial cube. The left side of \eqref{eq:ug-pair} is at least
+\[
+  c_1 t^{n+\delta-s}(\nu\times\nu)\{|p-p'|\le t\}.
+\]
+Using arbitrarily small losses in the pairing estimate and taking lower limits gives $b\ge d+2s-2n-2\delta\ge m-5\delta$. The correlation integral is therefore $O_A(t^{m-6\delta})$. Markov's inequality gives mass $O_A(t^\delta)$ where the $t$-ball has mass above $t^{m-7\delta}$. Apply Borel--Cantelli on dyadic scales and restrict to a common starting scale again. Enlarging balls gives \eqref{eq:ug-base} at all centers, since $P_A$ is uniformly comparable to orthogonal projection on the chart. The restrictions use only countably many measurable mass conditions. Relabel the tests and their average as $\sigma_A$ and $\mu$; their original upper ball bounds persist.
+
+For $u$ uniform on $S^{k-1}$, put $v=Au$, $W=\operatorname{span}(u,v)$, and let $T_W$ project orthogonally onto $W^\perp$. We use
+\[
+  \mu_W=\int_{Au=v}\sigma_A\dd A_{\mathrm{fib}},\qquad \rho_W=T_W\mu_W,
+\]
+with Lebesgue measure in the other columns in a basis starting with $u$, so $\dd A=\dd v\dd A_{\mathrm{fib}}$. The conditional projection estimate of Theorem~\ref{thm:cg} gives lower local dimension at least $\min\{N,s+(k-2)(d-s)/k\}\ge N-\delta$ at $\rho_W$-almost every point for almost every $W$.
+
+We claim that at almost every triple under $\dd\sigma_A(z)\dd A\dd u$, eventually at every dyadic $r$,
+\begin{equation}\label{eq:ug-line}
+  \sigma_A\{z': |T_W(z'-z)|\le C_0 r\} \ge r^{(N+m)/2+10\delta}.
+\end{equation}
+Fix a typical $W$. Exhaust $\rho_W$ up to null sets by countably many restrictions $\lambda$ of ball exponent $a'=N-2\delta$. At almost every point $q$ of each restriction we have $\lambda(Q_r(q))\ge r^{N+\delta}$ eventually, by counting cubes in $W^\perp$. Since $\rho_W$ is the integral of $\tau=T_W\sigma_A$ over the free columns, this holds on the corresponding stratum for $\tau$-almost every point for almost every choice of those columns.
+
+The residual planes $T_W V_A$ vary with a density on the Grassmannian of $(k-1)$-planes in $W^\perp$; in the quotient by $W$ they are graphs of the free columns, up to a fixed linear isomorphism. The points of the projected test support are singleton for the residual plane on $T_W K$ by lifting back to the original translate. With $P$ the orthogonal projection in $W^\perp$ onto $V_A^\perp$, $PT_W=P_{V_A^\perp}$, and $P\tau$ has lower correlation dimension $b\ge m-7\delta$ by \eqref{eq:ug-base}. Set $p(q)=\tau\{q': |P(q-q')|\le r\}$. Replacing each first point by points in its source cube in \eqref{eq:ug-pair} yields
+\[
+  \int \frac{\lambda(Q_r(q))}{\tau(Q_r(q))}\,p(q)\dd\tau(q)
+    \lesssim r^{(a'+b)/2-\delta},
+\]
+omitting zero denominators. By Markov and Borel--Cantelli the integrand is at most $r^{(a'+b)/2-2\delta}$ eventually at $\tau$-almost every point. Also $p(q)\ge r^{m+\delta}$ eventually by counting projected cells of diameter $r$. Combining these facts on the stratum gives \eqref{eq:ug-line}, since $N+m+4\delta-(a'+b)/2\le(N+m)/2+10\delta$. For Fubini one can take measurable orthonormal frames and use dyadic ball bounds to define the strata. Keep a positive set of triples with a common starting scale for \eqref{eq:ug-line}, without restricting the measures in that inequality.
+
+\subsection{Selecting the directions at one scale}
+
+By disintegration, $\mu_W$ is carried by $S_W(K)$ for almost every $W$, since $W\subset V_A$. The chart measure $\dd u\dd v$ is absolutely continuous with respect to invariant line measure, using oriented representatives. Theorem~\ref{thm:packing} for lines ($k=1$) gives $\dimH S_W(K)\le n-1/2$ almost surely. Consequently, at $\mu_W$-almost every $z$,
+\[
+  \mu_W(Q_r(z))\ge r^{n-1/2+\delta}
+  \quad\text{at infinitely many dyadic scales}.
+\]
+Otherwise a positive restriction with a uniform eventual upper cube bound would have ball exponent $n-1/2+\delta$. Here the cubes are in the original space. This property holds at almost every retained triple, so by Borel--Cantelli there are arbitrarily small $r$ at which the retained triples satisfying the displayed inequality have mass at least $r^\delta$.
+
+Put $h=\sqrt r$, index the spatial $r$-cubes by their centers $x$, and set
+\[
+  f_x(A)=\sigma_A(Q_r(x)),\qquad
+  M_x(u,v)=\int_{Au=v} f_x(A)\dd A_{\mathrm{fib}}.
+\]
+Take a real even Schwartz function $\psi$ with smooth compactly supported Fourier transform equal to one near zero; it may have both signs. Put $\ell=h^{1+10\delta}$. Convolution in $v$ satisfies
+\begin{equation}\label{eq:ug-angular}
+  \sum_x\int |M_x-\psi_\ell*M_x|^2\dd u\dd v
+  \lesssim \ell^{k-1}\sum_x\int |f_x(A)|^2\dd A
+  \lesssim \ell^{k-1} h^{2s}.
+\end{equation}
+Indeed, the Fourier transform in $v$ samples $\widehat f_x$ on $\zeta\otimes u$. For $|\zeta|\asymp L\ge 1$, the image of $\dd u\dd\zeta$ has mass $O(L^{1-k})$ in a unit ball of matrices: the longest row fixes $u$ up to sign and an angular error $O(1/L)$, then $\zeta$ up to bounded error. Insert a smooth cutoff equal to one on the support of $f_x$ and use Cauchy--Schwarz in the Fourier convolution. This bounds $|\widehat f_x|^2$ by its convolution with a rapidly decreasing positive kernel times a constant. Integrating against the image measure costs $O(L^{1-k})\|f_x\|_2^2$ by Plancherel. Sum over dyadic $L\gtrsim 1/\ell$ and use $f_x\lesssim h^{2s}$ and bounded integrated mass.
+
+Write $H=h^{2n-1+2\delta}$. The triple mass where $M_x\ge H$ but $|\psi_\ell*M_x|<H/2$ is bounded by
+\[
+  4H^{-1}\sum_x\int |M_x-\psi_\ell*M_x|^2\dd u\dd v
+    \lesssim h^{(10(k-1)-4)\delta},
+\]
+since before restriction the triple measure in each cube projects to $M_x\dd u\dd v$. Thus at least half the detected mass survives for sufficiently small available $h$.
+
+Let $S_x(u)$ consist of the $m$-dimensional $h$-grid cubes meeting $\{v:|(\psi_\ell*M_x)(u,v)|\ge H/2\}$. We can use maxima on closures and assign boundary points by a half-open convention. A fixed enlargement $D^+$ of each such cube $D$ has
+\begin{equation}\label{eq:ug-heavy}
+  \int_{Bu\in D^+}f_x(B)\dd B\gtrsim\ell^m H.
+\end{equation}
+Indeed, the convolution tail outside distance $h$ is at most $C_L\ell^{-m}(\ell/h)^L h^{2d}$ by the average ball bound. Choose $L$ large depending on $\delta$ before taking $h$ sufficiently small, so this is below $H/4$. The kernel is bounded by $C\ell^{-m}$ inside that distance. Bounded overlap now gives $\#S_x(u)\lesssim h^{2d}/(\ell^m H)$. We use $S_x(u)$ also for the union of the cubes and $S_x^+(u)$ for the union of their enlargements.
+
+\subsection{Counting with a new matrix}
+
+Choose one available $h$ per member, tending to zero sufficiently fast to absorb all preceding constants into $h^{-\delta}$. Write $X\lesssim_* Y$ for $X\le h^{-o(1)}Y$ along this sequence and $X\asymp_* Y$ for the two inequalities. Call a mass or probability \emph{large} if it is $\gtrsim_* 1$. We have
+\begin{align}
+  f_x(A)&\lesssim_* h^{2m+k},&
+  \sum_{|x-y|\le R} f_y(A)&\lesssim_* R^s\quad (R\ge r),\label{eq:ug-mass}\\
+  \sum_{|P_A(y-x)|\le Cr} f_y(A)&\lesssim_* h^{2m},&
+  \# S_x(u)&\lesssim_* h^{1-m}.\label{eq:ug-small}
+\end{align}
+Also the right side of \eqref{eq:ug-heavy} is $\gtrsim_* h^{2n+m-1}$. Call $u$ \emph{good} for $(x,A)$ if $Au\in S_x(u)$ and
+\begin{equation}\label{eq:ug-good}
+  \sum_{|T_W(y-x)|\le C_2 r}f_y(A)\ge h^{N+m+20\delta}.
+\end{equation}
+With fixed enlargement for the cell centers this includes the surviving triples by \eqref{eq:ug-line}. Thus the good triples have large mass under counting in $x$ and $f_x(A)\dd A\dd u$. Remove the pairs $(x,A)$ for which the measure of good directions is below half the total good mass divided by the integrated test mass. The remaining triples still have large mass. Denote the good direction sets by $G_x(A)$, empty for removed pairs. All nonempty $G_x(A)$ have a common large lower measure bound.
+
+\paragraph{Two common directions.}
+With independent $u,w$, the event $u,w\in G_x(A)$ has large mass by Cauchy--Schwarz. We can already require $|u\wedge w|\ge\kappa$ with $\kappa\gtrsim_* 1$, where the left side is the sine of the angle; indeed, two sufficiently small caps about $\pm u$ have total measure below half the common lower bound. For each $A,u,w$, partition the qualifying points according to the $r$-grid cells of $T_W x$ in $W^\perp$, using $W$ from $u$. Each occupied cell has a fixed enlargement of full projected test mass $\gtrsim_* h^{N+m}$ by \eqref{eq:ug-good}. Bounded overlap leaves at most $h^{-N-m-o(1)}$ cells. Cauchy--Schwarz over these cells and then in the bounded parameter region gives
+\begin{equation}\label{eq:ug-pairs}
+  \int\sum_{x,y} f_x(A)f_y(A)
+    {\bf 1}_{|T_W(y-x)|\le C_3r}
+    {\bf 1}_{u,w\in G_x(A)\cap G_y(A)}
+    {\bf 1}_{|u\wedge w|\ge\kappa}\dd A\dd u\dd w
+  \gtrsim_* h^{N+m}.
+\end{equation}
+
+For fixed $x,A$, let $I_R$ be the sum in $y$ with weights $f_y(A)$ and the first indicator, averaged in $u$ on $|x-y|\asymp R\ge r$. Then
+\[
+  I_R\lesssim_* (r/R)^{k-1}\min\{h^{2m},(R/r)^k h^{2m+k}\}
+     =h^{N+m}\min\{(h/R)^{k-1},R/h\}.
+\]
+Indeed, the admissible $u$ lie in caps of radius $O(r/R)$ since the horizontal component of the difference has length comparable to $R$ when $R\gg r$. Also $|P_A(y-x)|\lesssim r$. Use \eqref{eq:ug-small} or cover this tube inside the $R$-ball by $O((R/r)^k)$ spatial $r$-balls. The innermost ball costs $O_*(h^{2m+k})$. Consequently, we can retain only $|x-y|\asymp_* h$ in \eqref{eq:ug-pairs}. More precisely, outside $[h^{1+\gamma},h^{1-\gamma}]$ the dyadic sums gain a factor at least $h^\gamma$ up to previous losses; take $\gamma\downarrow 0$ sufficiently slowly to dominate those losses.
+
+\paragraph{Comparison on one cube of slopes.}
+Bound $f_y(A)$ in \eqref{eq:ug-pairs} by $h^{2m+k-o(1)}$. The remaining integral with weight $f_x(A)$ is $\gtrsim_* h^{-1}$. Call $(x,y,u)$ \emph{admissible} if the following necessary conditions hold. Set $t=(y_1-x_1)\cdot u$. Both $|x-y|$ and $|t|$ must lie between the preceding two cutoffs with fixed constant enlargements, and
+\[
+  |y_1-x_1-tu|\le C_4r,\qquad
+  \operatorname{dist}(y_2-x_2,t S_x(u))\le C_4r.
+\]
+These conditions follow from the bounded chart and closeness to $W$. For fixed $x,u$, the horizontal grid point $y_1$ lies in a tube of radius $O(r)$ and length $O_*(h)$, leaving $\lesssim_* h^{-1}$ choices. For each one, $t$ is fixed and each $h$-cube of $S_x(u)$ allows $\lesssim_* 1$ vertical grid points $y_2$ since $|t|h\lesssim_* r$. By \eqref{eq:ug-small} there are $\lesssim_* h^{-m}$ admissible $y$.
+
+Fix $x,y,u,w$. The contributing matrices have $Au$ in a ball of radius $O_*(h)$ about $(y_2-x_2)/t$, and $Aw$ in an $h$-cube $D$ common to $S_x(w)$ and $S_y(w)$. For one such $D$ their $f_x(A)\dd A$ mass is at most
+\[
+  O_*\bigl(h^{2m+k+mk+(1-m)(k-2)}\bigr)=O_*(h^{2n+2m-2}).
+\]
+To see this, average over another $k-2$ directions from $G_x(A)$ such that the absolute determinant of the $k$ columns is $\gtrsim_* 1$; this costs at most a subpower loss. At each choice avoid a sufficiently thin strip about a hyperplane containing the earlier columns, using the common lower bound for $|G_x(A)|$ and the separation of $u,w$. For fixed additional directions there are $\lesssim_* h^{(1-m)(k-2)}$ choices of their image cubes. Prescribing the $k$ images to accuracy $O_*(h)$ costs volume $\lesssim_* h^{mk}$ in matrix space, by a change of variables in each row. Use also \eqref{eq:ug-mass} for $f_x$.
+
+For the same cube $D$, \eqref{eq:ug-heavy} supplies mass $\gtrsim_* h^{2n+m-1}$ for a new matrix $B$ with $Bw\in D^+$. The ratio of the old upper bound to the new lower bound is $\lesssim_* h^{m-1}$. Sum over cubes with bounded overlap of the enlargements and integrate. This gives
+\begin{equation}\label{eq:ug-fresh}
+  \int\sum_{x,y}{\bf 1}_{(x,y,u)\text{ admissible}}\,
+    f_x(B){\bf 1}_{Bw\in S_y^+(w)}\dd B\dd u\dd w
+  \gtrsim_* h^{-m}.
+\end{equation}
+In particular, $B$ need not send $u$ to the original slope.
+
+\paragraph{Testing $k$ directions with the same $B$.}
+Without the $w$ condition the integral in \eqref{eq:ug-fresh} is $\lesssim_* h^{-m}$ by the admissible count at fixed $x,u$ and the total integrated mass. Thus on a subfamily of $(x,y,u,B)$ of weighted mass $\gtrsim_* h^{-m}$, the probability in $w$ of passing the test has a common large lower bound (for instance, take half the ratio of the restricted integral to the unrestricted one as the threshold). Choose $k$ independent $w_i$ with the same $B$. All $k$ tests pass with large probability even requiring an absolute determinant $\gtrsim_* 1$, by successively avoiding thin strips as above. Hence the integral with these $k$ tests and determinant condition still has lower bound $\gtrsim_* h^{-m}$.
+
+Conversely, fix $y,w_1,\ldots,w_k$. The possible $B$ occupy volume $\lesssim_* h^{mk+k(1-m)}=h^k$ by the $k$ cube counts and the determinant bound. For each $B$, the sum of $f_x(B)$ over $x$ within $O_*(h)$ of $y$ is $\lesssim_* h^{m+k/2}$ by \eqref{eq:ug-mass}. The admissible $u$ for each such pair have measure $\lesssim_* h^{k-1}$ by the horizontal alignment and $|t|\asymp_* h$. Finally there are $O(h^{-2n})$ possible $y$. This bounds the integral by
+\[
+  O_*(h^{-2n+k+m+k/2+k-1})=O_*(h^{-m+k/2-1}).
+\]
+Since $k>2$, this contradicts its lower bound and proves Theorem~\ref{thm:ug}.
+
+Together, Sections~\ref{sec:ranges}--\ref{sec:ug} exclude every possible limit $d_*\in[s_0,n]$ and thereby prove the qualitative part of Theorem~\ref{thm:strict}.
+
+\section{An explicit bound for three-planes in five dimensions}\label{sec:five}
+
+We now prove the explicit bound $\dimH S_V(K)\le 3.492$ for $n=5$, $k=3$, $m=2$ in Theorem~\ref{thm:strict}. Set
+\[
+  s=3.492,\qquad b=2s-5=1.984,\qquad d=2s-2=4.984.
+\]
+Suppose for contradiction that there exists a compact set $K\subset\R^5$ such that the set of directions $V\in G(5,3)$ with $\dimH S_V(K)>s$ has positive measure. Select a nonzero measurable family of tests $\sigma_A$ as in Section~\ref{sec:ranges}, with uniform $s$-ball bounds and mass at most one, working in a bounded graph chart with $V_A=\operatorname{graph}(A)$ for $A\in\R^{2\times 3}$ and $P_A(u,v)=v-Au$. All sets lie in a fixed ball, the measures $\sigma_A$ are supported on compact subsets of $S_{V_A}(K)$, and they are taken to be zero off the chart. Write $\mu=\int\sigma_A\dd A$ and $\nu_A=(P_A)_\#\sigma_A$.
+
+The proof first establishes uniform ball exponents arbitrarily close to $d$ for $\mu$ and to $b$ for all $\nu_A$, using a varying-source construction (Lemma~\ref{lem:vary}) and the annular framework of Section~\ref{sec:lg}. It then performs two conditional counts---first with a line ($j=1$) and then with a plane ($j=2$) inside $V_A$---keeping track of the actual measured cell masses at the selected observation scales. Neither count assumes that local dimensions exist as limits, and the two counts may use entirely different scales.
+
+\subsection{A varying-source lemma}
+
+\begin{lemma}\label{lem:vary}
+Fix a compact set $K\subset\R^5$ and $3<s<7/2$. For almost every $V\in G(5,3)$, every nonzero positive test measure $\sigma$ supported on a compact subset of $S_V(K)$ with $\sigma(B(z,r))\le r^s$ satisfies
+\[
+  s+b_*>4 \quad\Longrightarrow\quad b_*\ge 2s-5,
+\]
+with the notation of Lemma~\ref{lem:pair}.
+\end{lemma}
+
+\begin{proof}
+For each dyadic $r$, choose in each half-open $r$-cube $Q$ meeting $K$ a measure carried by $K\cap Q$, obeying the same $s$-ball bound as the test, with mass at least half the supremum among such measures. Use zero if the supremum is zero. The sum $\rho_r$ is independent of $V$ and satisfies
+\[
+  \rho_r(Q)\ge \tfrac{1}{2}\sigma(Q),\qquad
+  \|\rho_r\|\lesssim r^{s-5},\qquad
+  \sup_z\rho_r(B(z,t))\lesssim
+  \begin{cases}
+    t^s & t\le r,\\
+    r^{s-5}t^5 & t>r.
+  \end{cases}
+\]
+The ball bounds follow by counting cubes. Write $J_{\rho_r}$ for the pairing with this source instead of $\mu$. Cube comparison gives $J_{\rho_r}(cr)\gtrsim r^{-2}C(r)$ for fixed large $c$.
+
+Fix $\beta<b_*$ with $s+\beta>4$. For each fixed $r$, $\rho_r$ is an $s$-Frostman measure with a constant allowed to depend on $r$. Thus \eqref{eq:zeros} applies with the constant polynomial, simultaneously for all these sources. We can estimate $J_{\rho_r}(cr)$ using $\widehat\varphi(cr\xi)-1$, bounded by $O(\min(1,r^2|\xi|^2))$. The mean squared source norm on the annulus of radius $1/t$ is bounded by
+\[
+  C t^{-2}\|\rho_r\|\,\sup_z\rho_r(B(z,t))
+\]
+by the same rotation and Gaussian estimate as in Lemma~\ref{lem:pair}. By Borel--Cantelli we can use its square root with an additional factor $O_{V,\epsilon}((tr)^{-\epsilon})$ for all dyadic $t,r$. Cauchy--Schwarz and $C(t)\lesssim t^\beta$ bound the sum for $t\le r$ by
+\[
+  O\left(r^{(s-5)/2-\epsilon}
+    \sum_{t\le r} t^{(s+\beta-4)/2-\epsilon}\right)
+  =O\left(r^{s-5/2+\beta/2-2-2\epsilon}\right)
+\]
+if $2\epsilon<s+\beta-4$. The sum for $r<t\le 1$ is bounded by
+\[
+  O\left(r^{s-5-\epsilon}
+    \sum_{r<t\le 1}(r/t)^2 t^{(1+\beta)/2-\epsilon}\right),
+\]
+of the same order since $\beta\le 2$. The unit ball costs $O(r^{2+s-5})$, which suffices as well. Comparing with the lower bound and letting $\epsilon\downarrow 0$, $\beta\uparrow b_*$ gives $b_*\ge s-5/2+b_*/2$, as claimed.
+\end{proof}
+
+\subsection{Uniform bounds on the two original measures}
+
+We show that after positive restrictions we can use ball exponents arbitrarily close to $d=4.984$ on $\mu$ and to $b=1.984$ on all $\nu_A$.
+
+\paragraph{The base exponent.}
+Use the varying source $\rho_r$ constructed in the proof of Lemma~\ref{lem:vary} at dyadic $r$, with $M=r^{s-5}$. It has mass $O(M)$, ball bound $O(t^s)$ for $t\le r$, and $O(M t^5)$ for $r\le t\le 1$. The tests $\nu_A$ have ball exponent $h=s-3=0.492$ by covering a cylinder. For an annulus of spatial frequency $1/t$, $t\le r$, following the proof of Lemma~\ref{lem:lg-annulus} with the revised parameters and scalar density bound below, the left side of \eqref{eq:lg-gain} with source $\rho_r$ satisfies
+\begin{equation}\label{eq:s5-ann}
+  O(M^{1/2}t^{0.0006}).
+\end{equation}
+This includes the sum over neighboring spatial cube pairs as in the proof of Theorem~\ref{thm:lg}.
+
+Here are the parameter and uniformity details. In the proof of Lemma~\ref{lem:lg-annulus} (Section~\ref{sec:lg}), rather than invoking its displayed generic hypotheses \eqref{eq:lg-range}, we use dense threshold exponent $a=0.52$, transverse cutoff exponent $\lambda=0.089$, and angular measure exponent $\delta=0.034$. For the list estimate \eqref{eq:lg-list}, we use the supremum of the scalar projected density instead of its $L^2$ norm. Its integral over scalar projections is $O(M)$. Indeed, $\rho_r/M$ has a uniform $s$-ball bound. For $p(u,v)=\theta\cdot v-w\cdot u$, the mean squared $H^1(\R)$ norm of the projected density is bounded for this normalized source: at frequency $|\xi|\ge 1$ the change $(\xi,\theta,w)\mapsto(-\xi w,\xi\theta)$ has Jacobian $|\xi|^4$ up to sign, and on the bounded chart the resulting integral is controlled by the $3$-energy, finite uniformly since $s>3$. Using one-dimensional Sobolev embedding, the sum of the local source weights over listed intervals therefore costs $O(M t^{-0.52})$, since on each interval we can first sum the positive weights over the pieces. The source factor on each annulus in the other estimates uses only the $t$-ball constant and total mass, hence costs an extra $O(M^{1/2})$. In the four-term decomposition at the end of the proof of Lemma~\ref{lem:lg-annulus}, the four powers are $(s+h-4)/2=-0.008$ plus, respectively,
+\[
+  \tfrac{0.089}{2}-0.034,\qquad
+  \tfrac{1-0.52}{2}-\tfrac{3}{2}(0.089)-0.034,\qquad
+  \tfrac{0.52-h}{2},\qquad
+  \tfrac{0.034(1-h)}{2}.
+\]
+The smallest resulting power is $0.000636$, proving \eqref{eq:s5-ann}.
+
+Let $U_r=\int(\nu_A\times\nu_A)\{|y-y'|\le r\}\dd A$. The limiting pairing vanishes for each fixed $r$ by the spatial separation argument in the proof of Theorem~\ref{thm:lg} (Section~\ref{sec:lg}). Indeed, at spatial partition scale $l\le r$ the near part up to frequency $1/l$ costs $O(l^{s-2})$, and the remaining annuli have total integrated absolute cost $O(M^{1/2}l^{0.0006})$, summable in dyadic $l$. Use the positive mollifier at a fixed large multiple of $r$ as in the proof of Lemma~\ref{lem:vary} and subtract one from its Fourier multiplier. For $t\le r$ use \eqref{eq:s5-ann}. For $t>r$, the squared source Fourier norm after averaging in $A$ costs $O(M^2 t^3)$, and the squared test norm costs $O(r^{-2}U_r)$ by the grid bound on pair counts. The low ball obeys the same estimate at $t=1$. Comparing with the lower bound in the proof of Lemma~\ref{lem:vary} gives
+\[
+  r^{-2}U_r\lesssim M^{1/2}
+    +Mr^{-1}\sqrt{U_r}\sum_{r<t\le 1}(r/t)^2 t^{3/2},
+  \qquad U_r\lesssim r^{(s-1)/2}+r^{2s-5}.
+\]
+Both exponents exceed one. Thus almost every nonzero test has projected lower correlation dimension above one by Borel--Cantelli. Lemma~\ref{lem:vary} therefore gives projected lower correlation dimension at least $b=2s-5$.
+
+\paragraph{The spatial exponent.}
+Suppose there were positive mass at lower local dimensions near $d_0<2s-2$. Use the uniform spatial restriction of Section~\ref{sec:packing} with exponent $D_0=d_0-\epsilon$, where $d_0\ge s$ and $\epsilon$ is arbitrarily small. Take a good direction with a nonzero retained test. In this paragraph $\mu$ denotes the restricted source. Write $\tau_r$ for the test restricted to spatial $r$-cubes of source mass at least $r^{D_0+3\epsilon}$, $\eta$ for its projection, and $U=(\eta\times\eta)\{|y-y'|\le r\}$. At arbitrarily small scales $\|\tau_r\|\ge r^\epsilon$, hence $U\gtrsim r^{2+2\epsilon}$. Put $\beta=b-\epsilon$. The positive pairing $J$ at scale $Cr$ between the projected source and $\eta$ satisfies
+\begin{align*}
+  r^{D_0+3\epsilon-s-2}U\lesssim J
+  &\lesssim \sum_{t\le r}t^{(D_0-4)/2-\epsilon}\min(U,t^\beta)^{1/2}\\
+  &\quad+\sqrt U\sum_{r<t\le 1}(r/t)\, t^{(D_0-4)/2-\epsilon}
+        +O(r^2\|\tau_r\|).
+\end{align*}
+Indeed, the limiting pairing vanishes by \eqref{eq:zeros} in the proof of Lemma~\ref{lem:pair}, since $D_0+\beta>4$. Use the smaller of the two pair count bounds below $r$, and the grid bound $O((t/r)^2 U)$ above $r$. If $d_0>4$, summation yields $U\lesssim r^{2s-D_0-8\epsilon}$, a contradiction. If $d_0\le 4$, split at $U^{1/\beta}$, using $U\lesssim r^\beta$; the right side is $O(U^{(D_0+\beta-4-2\epsilon)/(2\beta)})$. This contradicts the lower bound for $U$ for small $\epsilon$ because
+\[
+  (d_0+b-4)/b>d_0-s.
+\]
+The difference decreases in $d_0$ since $b>1$ and equals $s-3>0$ at $d_0=4$. Thus the lower spatial dimension is at least $d$ almost everywhere.
+
+Restrict by countable exhaustion to simultaneous uniform ball bounds of exponents $d-o(1)$ and $b-o(1)$, preserving positive integrated mass. For the latter use the correlation bound, Markov, and Borel--Cantelli as in the proof of \eqref{eq:ug-base} in Section~\ref{sec:ug}. We can take a compact joint subset of the singleton relation and form all measures anew; restrictions preserve the upper bounds. Constants may depend on the member of the resulting sequence.
+
+\subsection{Two projections at the same measured resolution}
+
+For $j\in\{1,2\}$, take a uniform horizontal $j$-plane $U$ in $\R^3$. Put $W=\operatorname{graph}(A|_U)$, $T=P_{W^\perp}$, $N=5-j$, and denote by $\mu_W$ the integral of $\sigma_A$ over the remaining columns with $A|_U$ fixed. Set $\rho_W=T_\#\mu_W$ and $\psi=T_\#\sigma_A$. All probabilities below are under the normalized joint measure $\dd A\dd\sigma_A(x)\dd U$. The induced chart on $W$ has bounded density relative to invariant measure, as does the conditional direction $V_A/W$ in $W^\perp$; this follows by choosing orthonormal horizontal frames and using the quotient graph coordinates. Here the bounded densities refer to the unnormalized chart measures $dU\dd(A|_U)$ and $dA_{\mathrm{fib}}$, before weighting by the tests. Compact joint support ensures that $\mu_W$ is supported on a compact subset of $S_W(K)$ almost surely.
+
+Use dyadic $r$-cell masses at the sampled point, taking logarithms and dividing by $\log r$. The letters in the table below refer to exponents at one scale:
+\[
+\begin{array}{c|cccccc}
+  \text{measure}&\mu&\sigma_A&\nu_A&\mu_W&\rho_W&\psi\\
+  \text{exponent}&D&S&B&C&E&s-l
+\end{array}
+\]
+Projected coordinates use measurable orthonormal frames. Switching between fixed comparable cells and enlarged balls changes these exponents by at most any fixed positive error outside a set of mass $O(r^\kappa)$ for some $\kappa>0$. Indeed, integrate the ratio of the enlarged mass to the cell mass, sum using bounded overlap, and apply Markov. We call these \emph{polynomial exceptions}. In particular $d\le D\le 5$, $b\le B\le 2$, and $S\ge s$ up to vanishing losses.
+
+\paragraph{Choice of scales.}
+For each member of the sequence define
+\[
+  a_j=\sup\{p:\Pr(E<p)=O(r^\kappa)\text{ for some }\kappa>0\}.
+\]
+Then $0\le a_j\le N$. At every sufficiently small scale the event $E<a_j-\epsilon$ has polynomially small mass. At arbitrarily small scales the event $E<a_j+\epsilon$ has mass exceeding $r^\eta$ for any prescribed $\eta>0$. Thus we may choose different scales for the two values of $j$, with $\eta$ much smaller than all the previously fixed exceptional exponents on the member. Pass to a subsequence on which the two thresholds converge and use $a_j$ also for the limits.
+
+We record all inequalities below in the limit of vanishing losses. More explicitly, on each member first fix small errors in the exponents, then prove bounds off polynomial exceptions. In selecting a scale we choose the mass exponent $\eta$ sufficiently small to allow the finitely many independent choices of directions made below. We take the scale sufficiently small to absorb all constants. An inequality written $\lesssim_*$ allows a factor $r^{-o(1)}$ on this sequence, and a mass is called \emph{large} if it is at least $r^{o(1)}$.
+
+\paragraph{Comparisons.}
+Put $a=a_j$. The estimates we will use are
+\begin{align}
+  D+E &\ge C+(d+a)/2+f_j(D-d),\label{eq:s5-first}\\
+  E+B &\ge s-l+(a+b)/2+(B-b)\,(a+b-4)/(2b),\label{eq:s5-second}\\
+  S-(s-l) &\le C-E,\label{eq:s5-entropy}\\
+  f_j &=(d+a_j-2N)/(2d).\nonumber
+\end{align}
+The gains in \eqref{eq:s5-first} and \eqref{eq:s5-second} require $d+a>2N$ and $a+b>4$ respectively. We first establish \eqref{eq:s5-first} without its gain, and justify the order of the applications below.
+
+For fixed $r$, discard from $\rho_W$ points whose $t$-cell mass is above $t^{a_j-\epsilon}$ at any dyadic $t\le r^\theta$, with small fixed $\theta>0$. Use exponent zero and no discard if $a_j\le\epsilon$. Integrated discarded mass is polynomially small by geometric summation. The remaining measure has the stated ball exponent with constant $O(r^{-5\theta})$ by trivial bounds at coarser scales. At all except polynomially small joint mass its $r$-cell mass is at least $r^\epsilon$ times the original one; this follows by integrating the ratio test over retained cells. The restriction can also be lifted to $\mu_W$.
+
+For a source $\lambda$, a test $\omega$, and a projection $\pi$ onto dimension $m'$, the integral against $\omega$ of
+\[
+  \frac{\lambda(Q_r(x))}{\omega(Q_r(x))}(\pi_\#\omega)(B(\pi x,Cr))
+\]
+is bounded by a constant times $r^{m'}$ times the positive pairing at a sufficiently large multiple of $r$. Sum first over $r$-cubes, omitting zero denominators, and enlarge the projection window. Thus an averaged pairing bound gives a pointwise inequality off polynomial exceptions by Markov. The cutoff just made can be undone in the numerator by the preceding mass ratio; returning to the full denominator only decreases the ratio.
+
+In the first comparison the source is $\mu$ and the test is $\mu_W$ with the lifted cutoff. In the second, work in $W^\perp$ with the truncated $\rho_W$ as source and $\psi$ as test; the final projection is unchanged. In each comparison the source is fixed before the corresponding direction is averaged. On an annulus of radius $1/t$, Cauchy--Schwarz and the Gaussian estimates in the proof of Lemma~\ref{lem:pair} give the mean absolute pairing bound
+\[
+  O\bigl(t^{-m'}(M_{\mathrm{src}}(t)M_{\mathrm{out}}(t))^{1/2}\bigr),
+\]
+where the two $M$'s bound source and projected test ball masses at $t$. Taking the ball bounds without further localization gives \eqref{eq:s5-first} without its gain. Indeed, for a nonpositive annular exponent sum directly with a smooth mollifier, and for a positive one subtract one from the multiplier by the zero pairing \eqref{eq:zeros} in the proof of Lemma~\ref{lem:pair}. The multiplier then costs $O(\min(1,(r/t)^2))$ for an even mollifier. All exponents here are below two. Logarithms, cutoff losses, and Markov losses can be made arbitrarily small by choosing the errors and $\theta$ accordingly. The cancellation applies separately at each fixed $r$ and needs no uniform rate.
+
+To obtain \eqref{eq:s5-entropy}, fix $W$. Let $X,Z$ be the cells of $x,Tx$ and write $p_A(X,Z),p(X,Z)$ for their joint masses under $\sigma_A,\mu_W$, with the same notation for marginals. The integral of
+\[
+  \frac{p(X,Z)/p(Z)}{p_A(X,Z)/p_A(Z)}
+\]
+against the test and the free columns is at most the total mass of $\mu_W$ by summing in $X$ first. Use Markov and the fact that each $X$ meets boundedly many $Z$ under projection to replace joint masses by the $X$ masses up to polynomial exceptions. This gives \eqref{eq:s5-entropy}.
+
+\paragraph{Starting thresholds.}
+Off polynomial exceptions,
+\[
+  C\ge (2d+s)/3\quad (j=1),\qquad
+  C\ge (d+2s)/3\quad (j=2).
+\]
+For a line these bounds follow by the determinant argument in the proof of Theorem~\ref{thm:cg} (Section~\ref{sec:cg}). Explicitly, for each spatial cell of mass $M$, the set of column images with conditional mass above $Z$ has area at most $M/Z$. If the test succeeds for at least $r^\eta$ of the directions, three independent successes with determinant at least $c r^{2\eta}$ have probability at least $c' r^{3\eta}$. The matrix volume costs $O(r^{-4\eta}(M/Z)^3)$. Multiply by the cell test bound $O(r^s)$ and sum with $\sum M^3\lesssim r^{2d-o(1)}$. Taking $Z=r^{(2d+s)/3-\epsilon}$ and then $\eta$ sufficiently small proves the line bound.
+
+For two independent planes with intersection line, write $C_2,C'_2$ for their exponents and $C_1$ for that of the intersection. One has $C_2+C'_2\ge C_1+s$ up to polynomial exceptions. Indeed, in a basis given by a common unit vector and perpendicular unit complements in the planes, write $v,z,z'$ for the three images. The density $g$ of the cell test in these coordinates is at most $O(r^s)$ times the inverse square of the sine between normals. For its marginals, the integral of $g_{v,z}g_{v,z'}/(g_v g)$ against $g$ is bounded by its total mass. Sum over cells, apply Markov, and discard pairs with sine smaller than a sufficiently small power of $r$. The intersection is uniform. If the plane bound failed by fixed slack with more than polynomially small mass, taking two independent planes at the same point would contradict this inequality and the line bound by Cauchy's inequality.
+
+On scales attaining $a_j$, \eqref{eq:s5-first} without its gain and $D\le 5$ now give, with $\Delta=5-d$,
+\[
+  a_1\ge (d+2s)/3-2\Delta,\qquad
+  a_2\ge (4s-d)/3-2\Delta.
+\]
+Here $a_1>3.957$ and $a_2>2.962$. Thus all required positivity conditions hold, including $a>2$ for the second source.
+
+\paragraph{Using the observed masses.}
+Bin $D,B$ with fixed small widths before choosing the scale, and then let the widths tend to zero. For \eqref{eq:s5-first}, restrict the spatial source to cubes of mass at most $r^{D-o(1)}$; the numerator cell mass is unchanged in that bin. At $t\le r$ its ball bound is $\min(t^d,r^D)$ up to losses, and above $r$ it is $O_*(r^{D-5}t^5)$. The two sums for the multiplier difference are bounded, up to arbitrarily small power losses, by
+\[
+  \sum_{t\le r}t^{(a-2N)/2}\min(t^d,r^D)^{1/2}
+    \lesssim r^{D(d+a-2N)/(2d)},\qquad
+  r^{(D-5)/2}\sum_{r<t\le 1}(r/t)^2 t^{(5+a-2N)/2}
+    \lesssim r^{(D+a-2N)/2}.
+\]
+Split the first sum at $r^{D/d}$. Since $f_j\le 1/2$, the first bound controls both. Multiply by $r^N$ in the ratio comparison.
+
+For \eqref{eq:s5-second}, restrict the test by its final projected cells of mass at most $r^{B-o(1)}$, using the projected cell itself in the numerator. Its ball bound at $t\le r$ is $\min(t^b,r^B)$ and above $r$ it is $O_*(r^{B-2}t^2)$, up to losses. Thus the corresponding bounds are
+\[
+  \sum_{t\le r}t^{(a-4)/2}\min(t^b,r^B)^{1/2}
+    \lesssim_* r^{B(a+b-4)/(2b)},\qquad
+  r^{(B-2)/2}\sum_{r<t\le 1}(r/t)^2 t^{(a-2)/2}
+    \lesssim r^{(a+B-4)/2}.
+\]
+A logarithm when $a=4$ is harmless. Use $a\le 4$ and multiply by $r^2$. These calculations prove \eqref{eq:s5-first} and \eqref{eq:s5-second}. In these sums, exponents on $t$ can first be taken with the fixed small losses, including when $t$ is arbitrarily small compared to $r$; the strictly positive fine-scale powers make the resulting losses in $r$ tend to zero with the original errors.
+
+\subsection{Selecting cells for two counts}
+
+Define
+\begin{align*}
+  \gamma_j&=(d-a_j)/2,&
+  g_j&=(2-b)(a_j+b-4)/(2b),\\
+  \tau&=d-s,&
+  z&=(d-b)/2+2-s,& z_j&=z-g_j.
+\end{align*}
+As $a_j\le 4$, the worst choice of $B$ in the rearranged \eqref{eq:s5-second} is $2$. From \eqref{eq:s5-second} and \eqref{eq:s5-entropy}, at all scales off polynomial exceptions,
+\begin{equation}\label{eq:s5-allscales}
+  C\ge c_j^-:=d-\gamma_j-z_j.
+\end{equation}
+In fact, $C\ge S-B+(a_j+b)/2+(B-b)(a_j+b-4)/(2b)$. On scales selected with $E=a_j+o(1)$, retain a large mass with $D,C,l$ each in a single bin, and pass to limiting bin values. From \eqref{eq:s5-first} and \eqref{eq:s5-second},
+\begin{equation}\label{eq:s5-selected}
+  C\le D-\gamma_j-f_j(D-d),\qquad l\ge\gamma_j-z_j>0.
+\end{equation}
+The two counts have their own values of $D,C,l$. The other flag always has the all-scale bound \eqref{eq:s5-allscales}, which is essential when selecting two adjacent directions.
+
+Use the centers $x$ of spatial $r$-cubes as indices and let $f_x(A)=\sigma_A(Q_x)$, $m_x=\int f_x(A)\dd A$. For a horizontal subspace $U$, write $M_x^U$ for the density of $A|_U$ under $f_x(A)\dd A$, using an orthonormal basis; for a single unit vector $u$, write $M_x^u$. On selected triples $(x,A,U)$ the data are
+\begin{align}
+  m_x&\asymp_* r^D,\qquad M_x^U(A|_U)\asymp_* r^C,\label{eq:s5-cells}\\
+  \rho_W(B(Tx,C_0r))&\lesssim_* r^{a_j},\qquad
+  (T_\#\sigma_A)(B(Tx,C_1r))\asymp_* r^{s-l}.\label{eq:s5-projdata}
+\end{align}
+Here the positive constants in the radii can be chosen sufficiently large in a fixed order, including the fixed enlargements needed for grid cells. We can impose all these bounds before any further count by the cell ratio argument. There are at most $r^{-D-o(1)}$ retained centers. We also have $f_x\lesssim_* r^s$ and $\sum_{|x-y|\le R} f_y(A)\lesssim_* R^s$ for $R\ge r$.
+
+\paragraph{Common construction.}
+In each count we use a first subspace $U$ and another of the same dimension, called the second subspace. We require both to be selected at $x$. The specific choice and any additional constraints will be given below; they leave a large integrated mass. At fixed directions and $A$, partition these points by their projected $r$-cells under $T$ for the first subspace. By \eqref{eq:s5-projdata} there are at most $r^{-s+l-o(1)}$ occupied cells, since each has an enlargement with at least this reciprocal mass of the full projected test. Cauchy--Schwarz in the cells and then in the bounded parameter region gives integrated pair mass
+\begin{equation}\label{eq:s5-pairs}
+  \int\sum_{x,y} f_x(A) f_y(A){\bf 1}_{\mathrm{pairs}} \gtrsim_* r^{s-l}.
+\end{equation}
+All requirements hold at both points, and $|T(x-y)|\le C_2 r$. The notation includes integration in $A$ and the sampled directions. Pairs with $|x-y|=O(r)$ cost $O_*(r^s)$ and can be removed. Select a dyadic shell $|x-y|\asymp R=r^{1-q+o(1)}$ retaining \eqref{eq:s5-pairs} up to a logarithmic loss. The horizontal displacement then has length comparable to $R$ for $R\gg r$.
+
+Put $w=C-a_j$. Define a weight $\Pi$ to be $r^w$ times the indicator of necessary first-subspace conditions only. These include the selected centers and distance, projection distance at most $C_2 r$, both lower bounds on $M^U$ in \eqref{eq:s5-cells}, and the first bound of \eqref{eq:s5-projdata} at $x$. Choose $C_0$ to include all the contributing $y$-cells after projection. The weight depends on $A$ only through $A|_U$. Further conditions will be specified in each count. We have
+\[
+  \sum_y\Pi\lesssim_* 1,
+\]
+because each qualifying $y$ costs at least $r^{C+o(1)}$ of the conditional measure in a projected ball of mass at most $r^{a_j-o(1)}$. In \eqref{eq:s5-pairs} use $f_y(A)\lesssim_* r^{s-w}\Pi$ on the contributing pairs. The integral with weights $f_x(A)\Pi$ and the remaining constraints is therefore at least $r^{w-l+o(1)}$.
+
+\subsection{Two directions in the horizontal three-space}
+
+Here $j=1$. Draw independent unit directions $u,v$ on the sphere as the first and second subspaces. By Cauchy--Schwarz both are selected on a large mass. We may impose $|u\times v|\gtrsim_* 1$ by removing two sufficiently small caps. The joint density of $(Au,Av)$ at the two images is at most $r^{c_2^- -o(1)}$ off polynomial exceptions, by \eqref{eq:s5-allscales} for their span. Indeed, that span is uniform and the Jacobian costs the inverse square of the sine of the angle. Impose the bound before \eqref{eq:s5-pairs}. For each fixed loss, choose the exponent in the large mass selection sufficiently small compared to the exceptional exponents so the requirement does not affect largeness.
+
+At the selected distance the cap cost is $O((r/R)^2)$ on $u$. The base projection difference is $O(r)$, so the possible $y$-cells lie in a tube coverable by $O((R/r)^3)$ spatial $r$-balls. Consequently the pair mass is $O_*(r^{s-q})$ and $q\ge l$.
+
+Write $g=D-C$. For a direction $v$, let $S_y(v)$ be the set of images where $M_y^v$ exceeds the lower threshold in \eqref{eq:s5-cells}; this has area $\lesssim_* r^g$. In the first direction use the weight $\Pi(x,y,u,z)$, $z=Au$, keeping also the horizontal alignment. Put
+\[
+  K_1(x,y,u)=r^{-g}\int \Pi(x,y,u,z)\dd z.
+\]
+Its sum over $y$ is $O_*(1)$ since $z\in S_x(u)$. At fixed $x,y,u$ the displacement prescribes $z$ to a disk of radius $O_*(r^q)$. Thus $K_1\lesssim_* r^{w-g+2q}$, supported on $u$ of measure $O_*(r^{2q})$.
+
+Change variables to $Au,Av$. The old two-image density at $x$ is at most $r^{c_2^- -C-o(1)}$ times $M_x^v(Av)$, since the latter has the selected lower bound. Keep $Av\in S_y(v)$ and integrate out $Au$. Reintroduce a matrix $B'$ with weight $f_x(B')$ producing the one-image density at $v$. For $p_y(B')=\Pr_v[B'v\in S_y(v)]$ we obtain
+\[
+  \int\sum_{x,y} f_x(B')K_1(x,y,u)p_y(B')\dd B'\dd u
+    \gtrsim_* r^P,\qquad
+  P=w-l+C-c_2^- -g.
+\]
+Without the probability the integral is $O_*(1)$. Thus $P\ge 0$ and we may retain $p_y(B')\gtrsim_* r^P$ at a constant fraction of the lower bound. Three independent directions then succeed with determinant at least a constant times $p_y(B')^{3/2}$ with probability at least $p_y(B')^3/4$: after the first success remove two caps of sine radius a small multiple of $\sqrt{p_y(B')}$, then a strip of width a small multiple of $p_y(B')$. This gives a three-test integral at least $r^{3P+o(1)}$ with determinant cutoff $\gtrsim_* r^{3P/2}$.
+
+For fixed $y$ and these three directions, the $B'$ volume costs $O_*(r^{3g-3P})$ by changing variables to the three images. The $x$-sum costs $O_*(R^s)$ and the $u$ integral of $K_1$ costs $O_*(r^{w-g+4q})$. Counting the $y$ centers gives
+\[
+  6P\ge 3g-D+s+w-g+(4-s)q.
+\]
+Substitute $g=D-C$, $w=C-a_1$, and $q\ge l$ to obtain
+\begin{equation}\label{eq:s5-line}
+  19C-5a_1-7D-s-(10-s)l-6c_2^-\ge 0.
+\end{equation}
+
+\subsection{Two planes with a common column}
+
+Now $j=2$. Draw a uniform horizontal unit vector $u$ and two independent unit vectors $v,v'$ on the perpendicular circle. Use $U=\operatorname{span}(u,v)$ and $U'=\operatorname{span}(u,v')$. We first impose $M_x^u(Au)\le r^{c_1^- -o(1)}$ by \eqref{eq:s5-allscales} for lines. The polynomial exception is removed before taking two samples. Cauchy--Schwarz at fixed $x,A,u$ retains large mass for both planes. Require $|\det(u,v,v')|\gtrsim_* 1$ by discarding sufficiently short arcs. Use the common construction including the one-column upper cutoffs at both $x$ and $y$.
+
+Write the horizontal displacement as $z_1=y_1-x_1$. We may require $|z_1\cdot v|\gtrsim_* |x-y|$ before selecting the shell. Indeed, for distances much larger than $r$ the displacement is close to the plane, and conditionally on $U$ its orthonormal basis is uniform; a component smaller by a factor $\eta$ costs $O(\eta)$ in angular measure. To estimate this discard, drop the second-plane requirements and the one-column cutoffs, retaining the first-plane conditions at $x$, which do not depend on its basis. By the upper half of \eqref{eq:s5-projdata} for the projected individual test, the total $y$ mass for fixed $A,x,U$ is at most $r^{s-l-o(1)}$. Choose $\eta$ a sufficiently slowly vanishing power of $r$. The angular cost for the first plane to approach the given displacement is $O(r/R)$, and the final base ball costs $O_*(r^b)$. Hence
+\begin{equation}\label{eq:s5-shell}
+  q\le s-l-b.
+\end{equation}
+
+Set $g=c_1^- -C$. Write $z=Au$ and $z'=Av$. In $\Pi(x,y,u,v,z,z')$ retain the two one-column upper bounds and the horizontal conditions. Define
+\[
+  K_2(x,y,u,v,z)=r^{-g}\int\Pi(x,y,u,v,z,z')\dd z'.
+\]
+At each $z$ the possible $z'$ have area $O_*(r^g)$ by the upper bound on $M_x^u(z)$ and the lower bound on $M_x^U(z,z')$. Thus $\sum_y K_2\lesssim_* 1$. The displacement determines $z'$ to a disk of radius $O_*(r^q)$ because of the lower bound for $|z_1\cdot v|$. Hence $K_2\lesssim_* r^{w-g+2q}$. Its support in $v$ at fixed $x,y,u$ has length $O_*(r^q)$, since the component of $z_1$ perpendicular to $u$ has length at least $r^{o(1)}R$ and must lie within $O(r)$ of the line along $v$.
+
+At fixed directions the old density in $(Au,Av,Av')$ is at most $r^{s-o(1)}$ by the determinant cutoff. At contributing points it is therefore at most $r^{s-C-o(1)}$ times $M_x^{U'}(Au,Av')$. Integrate out $Av$ and restore this last marginal by a new matrix $B'$ at $x$. Write
+\[
+  p_y(B',u)=\Pr_{v'}\bigl[M_y^{U'}(B'u,B'v')\text{ meets the lower threshold in \eqref{eq:s5-cells}}\bigr].
+\]
+The one-column bound at $y$ remains part of $K_2$. We have
+\begin{align*}
+  \int\sum_{x,y} f_x(B')K_2(x,y,u,v,B'u)p_y(B',u)\dd B'\dd u\dd v &\gtrsim_* r^P,\\
+  P=w-l+C-s-g &=3C-a_2-l-s-c_1^-.
+\end{align*}
+Again the integral without $p_y$ is $O_*(1)$. Impose $p_y\gtrsim_* r^P$ at a constant fraction of the lower bound. Two independent tests on the circle then succeed with sine separation at least a constant times $p_y$ with probability at least $p_y^2/2$. The resulting integral is at least $r^{2P+o(1)}$ with determinant cutoff $\gtrsim_* r^P$.
+
+For fixed $y,u,v'_1,v'_2$, the $B'$ volume is bounded by
+\[
+  O_*(r^{-2P-2C})
+    \int_{\{z:M_y^u(z)\le r^{c_1^--o(1)}\}}M_y^u(z)^2\dd z
+  \ \lesssim_*\ r^{-2P-2C+c_1^-}m_y.
+\]
+Indeed, for fixed $B'u=z$ each success set in the remaining image has area $\lesssim_* r^{-C}M_y^u(z)$. Sum $m_y$ directly. Use the $x$-ball bound and integrate $K_2$ in $v$ at cost $O_*(r^{w-g+3q})$. Thus by \eqref{eq:s5-shell},
+\begin{equation}\label{eq:s5-plane}
+  4P\ge -2C+c_1^-+s+w-g+(3-s)q
+      =s-a_2+(3-s)q\ge s-a_2+(3-s)(s-l-b).
+\end{equation}
+
+\subsection{Contradiction}
+
+Put $H=d+b-2s$. Using \eqref{eq:s5-allscales} and \eqref{eq:s5-selected} in \eqref{eq:s5-line} and \eqref{eq:s5-plane}, respectively, gives
+\begin{align*}
+  (19-s)\gamma_1 &\le \tau+6\gamma_2+I,\\
+  (7+s)\gamma_2 &\le (s+2)\tau+4\gamma_1+II,
+\end{align*}
+where
+\begin{align*}
+  I &= 12\Delta+(16-s)z-19f_1\Delta-(10-s)g_1-6g_2,\\
+  II &= 12\Delta+(s+5)z-(s-3)H-12f_2\Delta-4g_1-(s+1)g_2.
+\end{align*}
+In the line calculation, $19C-7D$ is bounded above by substituting $D=5$ in its upper bound since $12-19f_1>0$. In the plane calculation, use $P\le\tau+\gamma_1-2\gamma_2+3\Delta+2z-3f_2\Delta-g_1-g_2$. The two counts need only the same limiting thresholds, not the same scales or the same selected masses. Eliminating $\gamma_2$ yields
+\[
+  (109+12s-s^2)\gamma_1\le (19+7s)\tau+(s+7)I+6II.
+\]
+
+Here $\Delta=0.016$, $\tau=1.492$, $z=0.008$, and $H=-0.016$. The starting bounds for $a_j$ yield $f_1\ge 0.094$, $f_2\ge 0.195$, $g_1\ge 0.00776$, and $g_2\ge 0.00376$. Consequently $I<0.191$ and $II<0.183$. As $a_1\le 4$, we have $\gamma_1\ge 0.492$. The left side exceeds $68.24$ while the right side is below $67.94$. This contradiction proves that $\dimH S_V(K)\le 3.492$ for almost every $V\in G(5,3)$, completing the proof of Theorem~\ref{thm:strict}.
+
+\section*{Acknowledgments}
+We thank Yuming He for proposing the problem studied here and for bringing it to our attention.
+
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{9}
+
+\bibitem{HJL}
+Y.~He, C.~Jian, and Y.~Liang,
+\emph{Visibility problem in higher dimensions},
+arXiv:2609.35388 (2026).
+
+\bibitem{Kechris}
+A.~S.~Kechris,
+\emph{Classical Descriptive Set Theory},
+Graduate Texts in Mathematics, vol.~156, Springer-Verlag, New York, 1995.
+
+\bibitem{Mattila}
+P.~Mattila,
+\emph{Geometry of Sets and Measures in Euclidean Spaces: Fractals and Rectifiability},
+Cambridge Studies in Advanced Mathematics, vol.~44, Cambridge University Press, Cambridge, 1995.
+
+\bibitem{OR}
+T.~Orponen and A.~Rutar,
+\emph{Visibility problem in the plane},
+arXiv:2606.06965 (2026).
+
+\end{thebibliography}
+
+\end{document}
